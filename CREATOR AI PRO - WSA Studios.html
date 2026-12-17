@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREATOR AI PRO — Powered by WSA Studios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        wsa: {
+                            lime: '#84ff00',
+                            green: '#00c853',
+                            emerald: '#009624',
+                            dark: '#090d0a',
+                            surface: '#111813',
+                            card: '#162019',
+                            border: '#233328'
+                        }
+                    },
+                    boxShadow: {
+                        'wsa-glow': '0 0 25px rgba(0, 200, 83, 0.25)',
+                        'wsa-btn': '0 4px 20px rgba(132, 255, 0, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar & subtle animations */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #233328;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00c853;
+        }
+        .wsa-gradient-text {
+            background: linear-gradient(135deg, #aaff00 0%, #00e676 50%, #00a152 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .wsa-gradient-bg {
+            background: linear-gradient(135deg, #84ff00 0%, #00c853 60%, #008c3a 100%);
+        }
+        .wsa-chrome-text {
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 55%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        .animate-glow {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-wsa-dark text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-wsa-green selection:text-black">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-wsa-dark/90 backdrop-blur-md border-b border-wsa-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+            <!-- Brand Logo (Custom SVG inspired by WSA Studio Pro artwork) -->
+            <div class="flex items-center gap-3">
+                <div class="relative flex items-center justify-center w-12 h-11 rounded-xl bg-wsa-card border border-wsa-border shadow-wsa-glow p-1.5">
+                    <svg viewBox="0 0 120 100" class="w-full h-full overflow-visible" aria-label="WSA Studio Pro Icon">
+                        <defs>
+                            <linearGradient id="wsaRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#b2ff59"/>
+                                <stop offset="45%" stop-color="#00e676"/>
+                                <stop offset="100%" stop-color="#00692c"/>
+                            </linearGradient>
+                            <linearGradient id="wsaRibbonDark" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#004d1f"/>
+                                <stop offset="100%" stop-color="#00c853"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- W-Ribbon Left Wing -->
+                        <path d="M8 22 L30 22 L48 64 L35 84 Z" fill="url(#wsaRibbon)" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- Play / S Ribbon Loop -->
+                        <path d="M35 84 L54 50 C42 40 34 26 44 13 C54 2 74 10 92 24 C108 36 112 48 112 52 C112 58 104 68 86 80 C68 92 48 96 35 84 Z" fill="url(#wsaRibbon)" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- Inner Dark Play Cutout -->
+                        <path d="M56 32 L92 52 L56 72 Z" fill="#090d0a" stroke="url(#wsaRibbonDark)" stroke-width="2"/>
+                        <!-- 3 White Film/Equalizer Dots inside Play -->
+                        <rect x="64" y="40" width="5" height="5" rx="1" fill="#ffffff"/>
+                        <rect x="64" y="49" width="5" height="5" rx="1" fill="#ffffff"/>
+                        <rect x="64" y="58" width="5" height="5" rx="1" fill="#ffffff"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight wsa-chrome-text">CREATOR AI <span class="wsa-gradient-text">PRO</span></h1>
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-wsa-green/20 text-wsa-lime border border-wsa-green/40">v2.0 Engine</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">Powered by <span class="text-slate-200 font-semibold">WSA</span> <span class="text-wsa-green font-bold">STUDIO PRO</span></p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs (Menu 1 & Menu 2) -->
+            <nav class="flex items-center bg-wsa-surface p-1 rounded-xl border border-wsa-border w-full sm:w-auto">
+                <button id="tab-menu-1" onclick="switchTab('menu1')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-wsa-green text-black shadow-wsa-btn">
+                    <span>1. LYRIC STUDIO</span>
+                </button>
+                <button id="tab-menu-2" onclick="switchTab('menu2')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white">
+                    <span>2. STYLE & VIDEO PROMPT</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- ==================== MENU 1: LYRIC STUDIO ==================== -->
+        <section id="view-menu1" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Left Panel: Brief & Controls -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+                <div class="bg-wsa-surface border border-wsa-border rounded-2xl p-5 shadow-xl">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-wsa-border">
+                        <div>
+                            <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-wsa-lime animate-pulse"></span>
+                                BRIEF LIRIK AKTIF
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-0.5">Mode: Full Regeneration (Tanpa Lirik Bawaan)</p>
+                        </div>
+                        <button onclick="resetProject()" title="Reset Proyek & Hapus Ide" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20 transition">
+                            Lagu Baru / Reset
+                        </button>
+                    </div>
+
+                    <!-- Ide Utama -->
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="lyric-idea" class="block text-xs font-bold uppercase tracking-wider text-slate-300">1. Ide Utama / Cerita / Kata Kunci *</label>
+                            <button onclick="clearIdea()" class="text-[11px] text-slate-400 hover:text-wsa-lime underline">Hapus Kata Kunci</button>
+                        </div>
+                        <textarea id="lyric-idea" rows="3" placeholder="Contoh: Perjalanan pulang merantau setelah 5 tahun bekerja keras demi membahagiakan ibu di kampung halaman..." class="w-full bg-wsa-dark border border-wsa-border rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-wsa-green transition"></textarea>
+                    </div>
+
+                    <!-- Mode Judul -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">2. Mode Judul</label>
+                        <div class="grid grid-cols-2 gap-2 mb-2">
+                            <button type="button" id="btn-title-auto" onclick="setTitleMode('AUTO')" class="py-2 px-3 rounded-xl text-xs font-bold border border-wsa-green bg-wsa-green/15 text-wsa-lime transition">
+                                AUTO-TITLE (1–3 Kata)
+                            </button>
+                            <button type="button" id="btn-title-custom" onclick="setTitleMode('CUSTOM')" class="py-2 px-3 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition">
+                                CUSTOM TITLE
+                            </button>
+                        </div>
+                        <div id="custom-title-wrapper" class="hidden">
+                            <input type="text" id="custom-title-input" placeholder="Masukkan judul persis keinginan Anda..." class="w-full bg-wsa-dark border border-wsa-border rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-wsa-green">
+                        </div>
+                    </div>
+
+                    <!-- Genre & Bahasa Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <!-- Genre -->
+                        <div>
+                            <label for="lyric-genre" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">3. Genre Musik</label>
+                            <select id="lyric-genre" onchange="handleGenreChange()" class="w-full bg-wsa-dark border border-wsa-border rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-wsa-green">
+                                <optgroup label="Preset Inti WSA">
+                                    <option value="Pop Ballad" selected>Pop Ballad (Default)</option>
+                                    <option value="Regional Mexican / Norteño Banda">Regional Mexican / Norteño Banda</option>
+                                    <option value="Soft Rock 70s–90s">Soft Rock 70s–90s</option>
+                                    <option value="Dangdut Koplo">Dangdut Koplo</option>
+                                    <option value="Reggae Ska">Reggae Ska</option>
+                                    <option value="Deep House Chill">Deep House Chill</option>
+                                    <option value="R&B">R&B</option>
+                                    <option value="Acoustic Folk">Acoustic Folk</option>
+                                    <option value="Hip-Hop">Hip-Hop</option>
+                                    <option value="EDM">EDM</option>
+                                </optgroup>
+                                <optgroup label="Pilihan Tambahan">
+                                    <option value="Pop">Pop</option>
+                                    <option value="Indie Pop">Indie Pop</option>
+                                    <option value="Rock Ballad">Rock Ballad</option>
+                                    <option value="Country">Country</option>
+                                    <option value="Jazz">Jazz</option>
+                                    <option value="Soul">Soul</option>
+                                    <option value="Lo-fi">Lo-fi</option>
+                                    <option value="Cinematic">Cinematic</option>
+                                    <option value="Latin Pop">Latin Pop</option>
+                                    <option value="Afrobeats">Afrobeats</option>
+                                    <option value="K-pop">K-pop</option>
+                                    <option value="J-pop">J-pop</option>
+                                    <option value="Keroncong">Keroncong</option>
+                                    <option value="Campursari">Campursari</option>
+                                    <option value="Pop Melayu">Pop Melayu</option>
+                                    <option value="Dangdut Klasik">Dangdut Klasik</option>
+                                    <option value="CUSTOM">Custom Genre...</option>
+                                </optgroup>
+                            </select>
+                            <input type="text" id="custom-genre-input" placeholder="Ketik genre custom..." class="hidden mt-2 w-full bg-wsa-dark border border-wsa-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-wsa-green">
+                        </div>
+
+                        <!-- Bahasa Lirik -->
+                        <div>
+                            <label for="lyric-lang" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">4. Bahasa Lirik (Murni)</label>
+                            <select id="lyric-lang" onchange="handleLangChange()" class="w-full bg-wsa-dark border border-wsa-border rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-wsa-green">
+                                <optgroup label="Nusantara">
+                                    <option value="Indonesia" selected>Indonesia (Default)</option>
+                                    <option value="Jawa">Jawa</option>
+                                    <option value="Sunda">Sunda</option>
+                                    <option value="Bali">Bali</option>
+                                    <option value="Minangkabau">Minangkabau</option>
+                                    <option value="Madura">Madura</option>
+                                    <option value="Batak Toba">Batak (Toba)</option>
+                                    <option value="Bugis">Bugis</option>
+                                </optgroup>
+                                <optgroup label="Asia Tenggara">
+                                    <option value="Inggris">Inggris (English)</option>
+                                    <option value="Melayu">Melayu</option>
+                                    <option value="Thai">Thai</option>
+                                    <option value="Vietnam">Vietnam</option>
+                                    <option value="Filipino/Tagalog">Filipino / Tagalog</option>
+                                </optgroup>
+                                <optgroup label="Asia Timur & Selatan">
+                                    <option value="Jepang">Jepang</option>
+                                    <option value="Korea">Korea</option>
+                                    <option value="Mandarin">Mandarin</option>
+                                    <option value="Hindi">Hindi</option>
+                                </optgroup>
+                                <optgroup label="Timur Tengah, Eropa & Afrika">
+                                    <option value="Arab">Arab</option>
+                                    <option value="Spanyol">Spanyol (Español)</option>
+                                    <option value="Portugis">Portugis</option>
+                                    <option value="Prancis">Prancis</option>
+                                    <option value="Jerman">Jerman</option>
+                                    <option value="Italia">Italia</option>
+                                    <option value="Swahili">Swahili</option>
+                                    <option value="CUSTOM">Custom Language...</option>
+                                </optgroup>
+                            </select>
+                            <input type="text" id="custom-lang-input" placeholder="Ketik bahasa / dialek..." class="hidden mt-2 w-full bg-wsa-dark border border-wsa-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-wsa-green">
+                        </div>
+                    </div>
+
+                    <!-- Durasi & Gaya Lirik -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">5. Target Durasi</label>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button type="button" id="btn-dur-3" onclick="setDurationMode('3M')" class="py-2 px-1.5 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition">
+                                    3 Menit
+                                </button>
+                                <button type="button" id="btn-dur-4" onclick="setDurationMode('4M')" class="py-2 px-1.5 rounded-xl text-xs font-bold border border-wsa-green bg-wsa-green/15 text-wsa-lime transition">
+                                    4 Menit
+                                </button>
+                                <button type="button" id="btn-dur-custom" onclick="setDurationMode('CUSTOM')" class="py-2 px-1.5 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition">
+                                    Custom
+                                </button>
+                            </div>
+                            <div id="custom-duration-wrapper" class="hidden mt-2 grid grid-cols-2 gap-2">
+                                <div class="relative">
+                                    <input type="number" id="custom-dur-min" min="0" max="60" value="5" oninput="handleBriefMutation('duration')" class="w-full bg-wsa-dark border border-wsa-border rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-wsa-green" placeholder="Menit">
+                                    <span class="absolute right-2.5 top-1.5 text-[10px] text-slate-400">mnt</span>
+                                </div>
+                                <div class="relative">
+                                    <input type="number" id="custom-dur-sec" min="0" max="59" value="0" oninput="handleBriefMutation('duration')" class="w-full bg-wsa-dark border border-wsa-border rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-wsa-green" placeholder="Detik">
+                                    <span class="absolute right-2.5 top-1.5 text-[10px] text-slate-400">dtk</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="lyric-style" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">6. Gaya / Nuansa Lirik</label>
+                            <select id="lyric-style" onchange="handleBriefMutation('style')" class="w-full bg-wsa-dark border border-wsa-border rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-wsa-green">
+                                <option value="Singkat & Padat (Default)" selected>Singkat & Padat (Default)</option>
+                                <option value="Romantis Pelan">Romantis Pelan</option>
+                                <option value="Puitis Sederhana">Puitis Sederhana</option>
+                                <option value="Sedih & Reflektif">Sedih & Reflektif</option>
+                                <option value="Penuh Harapan & Syukur">Penuh Harapan & Syukur</option>
+                                <option value="Ceria & Energik">Ceria & Energik</option>
+                                <option value="CUSTOM">Custom Gaya...</option>
+                            </select>
+                            <input type="text" id="custom-style-input" oninput="handleBriefMutation('style')" placeholder="Ketik nuansa/gaya custom..." class="hidden mt-2 w-full bg-wsa-dark border border-wsa-border rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-wsa-green">
+                        </div>
+                    </div>
+
+                    <!-- Optional Runtime API Key Override (Session-only in memory, never saved publicly) -->
+                    <details class="mb-4 rounded-xl bg-wsa-dark/80 border border-wsa-border px-3 py-2 text-xs">
+                        <summary class="cursor-pointer font-semibold text-slate-300 hover:text-wsa-lime select-none flex items-center justify-between">
+                            <span>Status Koneksi AI & Konfigurasi Sesi</span>
+                            <span id="ai-auth-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-wsa-green/20 text-wsa-lime border border-wsa-green/40">Siap (Runtime Canvas)</span>
+                        </summary>
+                        <div class="mt-2 pt-2 border-t border-wsa-border space-y-2 text-[11px] text-slate-400">
+                            <p>Aplikasi menggunakan <code class="text-slate-200">gemini-3-flash-preview</code>. Pada lingkungan Canvas, kredensial disuntikkan otomatis saat runtime. Jika dijalankan di luar Canvas dan muncul error autentikasi, tempel kunci API sementara (hanya disimpan di memori RAM tab ini):</p>
+                            <input type="password" id="session-api-key" placeholder="Opsional: Tempel Gemini API Key sesi ini (tidak disimpan permanen)..." class="w-full bg-wsa-surface border border-wsa-border rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-wsa-green">
+                        </div>
+                    </details>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button id="btn-generate-main" onclick="generateLyrics()" class="flex-1 wsa-gradient-bg text-black font-black text-xs sm:text-sm py-3 px-4 rounded-xl shadow-wsa-btn hover:brightness-110 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            <span id="btn-generate-label">GENERATE LIRIK BARU</span>
+                        </button>
+                        <button id="btn-regenerate-main" onclick="generateLyrics()" title="Tulis ulang seluruh lagu dari nol dengan brief aktif" class="px-4 py-3 rounded-xl text-xs font-bold bg-wsa-card border border-wsa-border text-slate-200 hover:border-wsa-green disabled:opacity-50 disabled:cursor-not-allowed transition">
+                            Buat Ulang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Revisi Lokal (Edit Sebagian) -->
+                <div class="bg-wsa-surface border border-wsa-border rounded-2xl p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Mode Edit Lokal (Pertahankan Bagian Lain)</h3>
+                        <span class="text-[10px] text-slate-400">AI Partial Revision</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="edit-section-target" class="bg-wsa-dark border border-wsa-border rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-wsa-green">
+                            <option value="Verse 1">Hanya Verse 1</option>
+                            <option value="Pre-Chorus">Hanya Pre-Chorus</option>
+                            <option value="Chorus">Hanya Chorus</option>
+                            <option value="Verse 2">Hanya Verse 2</option>
+                            <option value="Bridge">Hanya Bridge</option>
+                            <option value="Outro">Hanya Outro</option>
+                        </select>
+                        <input type="text" id="edit-section-note" placeholder="Arahan perubahan bagian ini..." class="flex-1 bg-wsa-dark border border-wsa-border rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-wsa-green">
+                        <button id="btn-local-revise" onclick="reviseSpecificSection()" disabled class="px-3 py-2 rounded-xl text-xs font-bold bg-wsa-card border border-wsa-green/50 text-wsa-lime hover:bg-wsa-green/20 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                            Revisi
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Output Lirik Siap Salin -->
+            <div class="lg:col-span-7 flex flex-col">
+                <div class="bg-wsa-surface border border-wsa-border rounded-2xl p-5 shadow-xl flex-1 flex flex-col">
+                    <!-- Output Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-wsa-border">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase text-wsa-green">CREATOR AI PRO — Powered by WSA Studios</span>
+                            <h3 id="out-song-title" class="text-lg sm:text-xl font-black text-white mt-0.5">Belum Ada Lirik Aktif</h3>
+                            <p id="out-song-meta" class="text-xs text-slate-400 mt-0.5">Bahasa: Indonesia | Genre: Pop Ballad | Target: 4 Menit (04:00)</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="btn-copy-lyrics" onclick="copyActiveLyrics()" disabled class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-wsa-green text-black hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5 shadow-wsa-btn">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                COPY LIRIK
+                            </button>
+                            <button id="btn-clear-lyrics" onclick="clearActiveLyrics()" disabled class="px-3 py-2 rounded-xl text-xs font-bold bg-wsa-dark border border-wsa-border text-slate-300 hover:text-red-400 hover:border-red-500/40 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                                Kosongkan Hasil
+                            </button>
+                            <button id="btn-send-menu2" onclick="sendToMenu2()" disabled class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-wsa-card border border-wsa-lime/60 text-wsa-lime hover:bg-wsa-lime hover:text-black disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+                                KIRIM KE MENU 2 →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lyric Clean Copy Box -->
+                    <div class="relative flex-1 flex flex-col">
+                        <div class="flex items-center justify-between px-3 py-1.5 bg-wsa-dark border border-b-0 border-wsa-border rounded-t-xl">
+                            <span id="lyric-status-indicator" class="text-[11px] font-mono text-slate-400">BLOK TEKS LIRIK BERSIH (SIAP SALIN)</span>
+                            <span id="gen-counter-badge" class="text-[11px] font-mono text-wsa-green">Generasi #0</span>
+                        </div>
+                        <textarea id="lyric-output-box" readonly placeholder="Tidak ada lirik bawaan atau template. Isi brief Anda di panel kiri lalu klik GENERATE LIRIK BARU untuk menghasilkan lagu baru via AI..." class="w-full flex-1 min-h-[340px] bg-wsa-dark border border-wsa-border rounded-b-xl p-4 font-mono text-sm leading-relaxed text-slate-100 focus:outline-none resize-y"></textarea>
+                    </div>
+
+                    <!-- Rencana Aransemen & Timeline Singkat -->
+                    <div id="arrangement-plan-box" class="mt-4 p-3.5 rounded-xl bg-wsa-card/70 border border-wsa-border">
+                        <p class="text-xs font-bold text-wsa-lime uppercase tracking-wider mb-1">Rencana Singkat Target Durasi & Aransemen:</p>
+                        <p id="arrangement-plan-text" class="text-xs text-slate-300 leading-relaxed">
+                            Silakan isi brief dan buat lirik baru. Target durasi (3 menit, 4 menit, atau durasi custom) merupakan rancangan struktur aransemen, bukan jaminan durasi rekaman pasti.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MENU 2: STYLE & VIDEO PROMPT ==================== -->
+        <section id="view-menu2" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Left Panel: Source & Output Configuration -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+                <div class="bg-wsa-surface border border-wsa-border rounded-2xl p-5 shadow-xl">
+                    <div class="mb-4 pb-3 border-b border-wsa-border">
+                        <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-wsa-green"></span>
+                            STYLE & VIDEO PROMPT STUDIO
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Analisis Referensi & Perancang Prompt Produksi (English Output)</p>
+                    </div>
+
+                    <!-- Sumber Referensi -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">1. Pilih Sumber Referensi</label>
+                        <div class="grid grid-cols-3 gap-2 mb-3">
+                            <button type="button" id="src-btn-menu1" onclick="setMenu2Source('MENU1')" class="py-2 px-2 rounded-xl text-[11px] font-bold border border-wsa-green bg-wsa-green/15 text-wsa-lime transition">
+                                Proyek Menu 1
+                            </button>
+                            <button type="button" id="src-btn-yt" onclick="setMenu2Source('YOUTUBE')" class="py-2 px-2 rounded-xl text-[11px] font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition">
+                                Link YouTube
+                            </button>
+                            <button type="button" id="src-btn-file" onclick="setMenu2Source('UPLOAD')" class="py-2 px-2 rounded-xl text-[11px] font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition">
+                                Upload Media
+                            </button>
+                        </div>
+
+                        <!-- Dynamic Source Panels -->
+                        <div id="panel-src-menu1" class="p-3 rounded-xl bg-wsa-dark border border-wsa-border text-xs">
+                            <p class="text-slate-400 mb-1">Status Proyek Aktif Menu 1:</p>
+                            <p id="m2-active-project-summary" class="font-semibold text-white">Belum ada lirik aktif dari Menu 1.</p>
+                        </div>
+
+                        <div id="panel-src-yt" class="hidden">
+                            <input type="url" id="m2-yt-url" placeholder="Tempel URL YouTube (https://youtube.com/watch?v=...)" class="w-full bg-wsa-dark border border-wsa-border rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-wsa-green mb-2">
+                            <div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/30 text-[11px] text-amber-200 mb-2">
+                                <strong>Keterbatasan Teknis Browser:</strong> Aplikasi web sisi klien tidak dapat mengunduh stream audio/video YouTube secara langsung akibat pembatasan CORS/hak cipta YouTube. Jika tidak ada data terverifikasi, sistem akan menolak menebak dan meminta Anda mengunggah potongan file MP3/WAV/MP4.
+                            </div>
+                            <textarea id="m2-yt-notes" rows="2" placeholder="Opsional: Tempel transkrip resmi / deskripsi terverifikasi dari video tersebut..." class="w-full bg-wsa-dark border border-wsa-border rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-wsa-green"></textarea>
+                        </div>
+
+                        <div id="panel-src-file" class="hidden">
+                            <label class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-wsa-border rounded-xl bg-wsa-dark hover:border-wsa-green cursor-pointer transition">
+                                <span class="text-xs font-bold text-wsa-lime mb-1">Pilih File MP3 / WAV / MP4 (Maks 18 MB)</span>
+                                <span id="m2-file-label" class="text-[11px] text-slate-400 text-center">Belum ada file dipilih</span>
+                                <input type="file" id="m2-file-input" accept=".mp3,.wav,.mp4,audio/mpeg,audio/wav,video/mp4" onchange="handleMediaUpload(event)" class="hidden">
+                            </label>
+                            <div id="m2-media-player-wrap" class="hidden mt-2">
+                                <audio id="m2-audio-preview" controls class="w-full h-8 hidden"></audio>
+                                <video id="m2-video-preview" controls class="w-full max-h-36 rounded-lg hidden"></video>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Type -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">2. Jenis Output Prompt</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" id="out-btn-audio" onclick="setMenu2Output('AUDIO')" class="py-2 px-2 rounded-xl text-xs font-bold border border-wsa-green bg-wsa-green/15 text-wsa-lime transition">
+                                AUDIO
+                            </button>
+                            <button type="button" id="out-btn-video" onclick="setMenu2Output('VIDEO')" class="py-2 px-2 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition">
+                                VIDEO
+                            </button>
+                            <button type="button" id="out-btn-both" onclick="setMenu2Output('BOTH')" class="py-2 px-2 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition">
+                                KEDUANYA
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Optional Parameters -->
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div>
+                            <label for="m2-vocal-mode" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">3. Vokal / Instrumen</label>
+                            <select id="m2-vocal-mode" class="w-full bg-wsa-dark border border-wsa-border rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-wsa-green">
+                                <option value="VOCAL_LYRICS" selected>Vokal + Lirik Proyek</option>
+                                <option value="VOCAL_MALE">Vokal Pria Ekspresif</option>
+                                <option value="VOCAL_FEMALE">Vokal Wanita Ekspresif</option>
+                                <option value="INSTRUMENTAL">Instrumental Only (No Vocals)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="m2-aspect-ratio" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">4. Rasio Video</label>
+                            <select id="m2-aspect-ratio" class="w-full bg-wsa-dark border border-wsa-border rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-wsa-green">
+                                <option value="16:9" selected>16:9 (YouTube Standard)</option>
+                                <option value="9:16">9:16 (Shorts / Reels / TikTok)</option>
+                                <option value="1:1">1:1 (Square)</option>
+                                <option value="2.39:1">2.39:1 (Anamorphic Cinema)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label for="m2-extra-style" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">5. Arahan Tambahan (Genre, Tempo Target, Visual)</label>
+                        <input type="text" id="m2-extra-style" placeholder="Contoh: Pertahankan groove accordion, suasana golden hour..." class="w-full bg-wsa-dark border border-wsa-border rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-wsa-green">
+                    </div>
+
+                    <button id="btn-generate-m2" onclick="generateMenu2Prompts()" class="w-full wsa-gradient-bg text-black font-black text-xs sm:text-sm py-3 px-4 rounded-xl shadow-wsa-btn hover:brightness-110 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span id="btn-m2-label">ANALISIS & BUAT PROMPT AI</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Prompt Output (Audio & Video Separated) -->
+            <div class="lg:col-span-7 flex flex-col gap-5">
+                
+                <!-- Source Status & Protocol Transparency Card -->
+                <div class="bg-wsa-surface border border-wsa-border rounded-2xl p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-wsa-lime">Status Sumber & Pemisahan Fakta / Estimasi</span>
+                        <span id="m2-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-wsa-dark border border-wsa-border text-slate-300">Menunggu Input</span>
+                    </div>
+                    <div id="m2-analysis-summary" class="text-xs text-slate-300 leading-relaxed space-y-1.5">
+                        <p>Pilih sumber referensi (Proyek Menu 1 atau Upload MP3/WAV/MP4) lalu klik <strong>ANALISIS & BUAT PROMPT AI</strong>. Sistem hanya menganalisis konten media yang benar-benar terbaca dan tidak pernah mengisi prompt cadangan jika terjadi kegagalan.</p>
+                    </div>
+                </div>
+
+                <!-- AUDIO PROMPT BLOCK -->
+                <div id="m2-audio-output-card" class="bg-wsa-surface border border-wsa-border rounded-2xl p-5 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-sm font-extrabold text-white">AUDIO STYLE PROMPT (ENGLISH)</h3>
+                            <p id="m2-audio-genre-tag" class="text-xs text-slate-400">Genre & Style: Belum diproses</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button id="btn-copy-m2-audio" onclick="copyTextById('m2-audio-full', 'Style Prompt Lengkap')" disabled class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-wsa-green text-black hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                                COPY STYLE
+                            </button>
+                            <button id="btn-copy-m2-short" onclick="copyTextById('m2-audio-short', 'Style Prompt Ringkas')" disabled class="px-3 py-1.5 rounded-lg text-xs font-bold bg-wsa-card border border-wsa-border text-slate-200 hover:border-wsa-green disabled:opacity-40 disabled:cursor-not-allowed transition">
+                                COPY RINGKAS
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-mono text-wsa-lime mb-1">STYLE PROMPT LENGKAP:</label>
+                            <textarea id="m2-audio-full" readonly rows="5" placeholder="Prompt produksi audio lengkap berbahasa Inggris hasil analisis AI akan muncul di sini..." class="w-full bg-wsa-dark border border-wsa-border rounded-xl p-3 font-mono text-xs text-slate-100 focus:outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-mono text-slate-400 mb-1">STYLE PROMPT RINGKAS:</label>
+                            <textarea id="m2-audio-short" readonly rows="2" placeholder="Versi ringkas padat..." class="w-full bg-wsa-dark border border-wsa-border rounded-xl p-3 font-mono text-xs text-slate-200 focus:outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIDEO PROMPT BLOCK -->
+                <div id="m2-video-output-card" class="hidden bg-wsa-surface border border-wsa-border rounded-2xl p-5 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-sm font-extrabold text-white">VIDEO PRODUCTION PROMPT (ENGLISH)</h3>
+                            <p id="m2-video-concept-tag" class="text-xs text-slate-400">Konsep Visual & Rencana Shot</p>
+                        </div>
+                        <button id="btn-copy-m2-video" onclick="copyTextById('m2-video-main', 'Video Prompt Utama')" disabled class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-wsa-green text-black hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                            COPY VIDEO PROMPT
+                        </button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-mono text-wsa-lime mb-1">PROMPT VIDEO UTAMA:</label>
+                            <textarea id="m2-video-main" readonly rows="5" placeholder="Prompt video utama berbahasa Inggris akan muncul di sini..." class="w-full bg-wsa-dark border border-wsa-border rounded-xl p-3 font-mono text-xs text-slate-100 focus:outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-mono text-slate-400 mb-1">RENCANA PER SHOT / SEGMEN & CONTINUITY NOTES:</label>
+                            <textarea id="m2-video-shots" readonly rows="5" placeholder="Rencana shot berurutan sesuai durasi target..." class="w-full bg-wsa-dark border border-wsa-border rounded-xl p-3 font-mono text-xs text-slate-200 focus:outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-wsa-border bg-wsa-surface/50 py-4 px-4 text-center">
+        <p class="text-xs text-slate-400">
+            <span class="font-bold text-slate-200">CREATOR AI PRO</span> — Powered by <span class="text-wsa-green font-bold">WSA Studios</span> | Sistem Produksi Lirik Multibahasa & Prompt Audio/Video
+        </p>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // =========================================================================
+        // 1. STATE MANAGEMENT & REQUEST CANCELLATION ARCHITECTURE
+        // =========================================================================
+        const appState = {
+            activeTab: 'menu1',
+            generationCount: 0,
+            activeRequestId: 0,
+            abortController: null,
+            // Active Brief for Menu 1
+            brief: {
+                idea: '',
+                titleMode: 'AUTO', // 'AUTO' | 'CUSTOM'
+                customTitle: '',
+                genre: 'Pop Ballad',
+                language: 'Indonesia',
+                durationMode: '4M', // '3M' | '4M' | 'CUSTOM'
+                durationMinutes: 4,
+                durationSeconds: 0,
+                style: 'Singkat & Padat (Default)'
+            },
+            // Active Generated Lyric Object (null when invalidated, empty, or reset)
+            activeSong: null,
+            // Menu 2 State
+            menu2: {
+                sourceType: 'MENU1', // 'MENU1' | 'YOUTUBE' | 'UPLOAD'
+                outputType: 'AUDIO', // 'AUDIO' | 'VIDEO' | 'BOTH'
+                uploadedFile: null,
+                uploadedFileType: null, // 'audio' | 'video'
+                uploadedBase64: null,
+                uploadedMimeType: null,
+                uploadedDurationSec: null,
+                hasValidResult: false,
+                activeRequestId: 0,
+                abortController: null
+            }
+        };
+
+        // Attach mutation listeners to Menu 1 inputs so ANY change invalidates stale lyrics/prompts
+        document.addEventListener('DOMContentLoaded', () => {
+            const ideaEl = document.getElementById('lyric-idea');
+            const customTitleEl = document.getElementById('custom-title-input');
+            const customGenreEl = document.getElementById('custom-genre-input');
+            const customLangEl = document.getElementById('custom-lang-input');
+
+            if (ideaEl) ideaEl.addEventListener('input', () => handleBriefMutation('idea'));
+            if (customTitleEl) customTitleEl.addEventListener('input', () => handleBriefMutation('title'));
+            if (customGenreEl) customGenreEl.addEventListener('input', () => handleBriefMutation('genre'));
+            if (customLangEl) customLangEl.addEventListener('input', () => handleBriefMutation('language'));
+
+            updateActionButtonsState();
+            updateMetaDisplayFromBrief();
+        });
+
+        // =========================================================================
+        // 2. UI HELPER: TOAST NOTIFICATION & BUTTON STATE CONTROLS
+        // =========================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = type === 'error' ? 'border-red-500/70 bg-red-950/95 text-red-100' :
+                                type === 'warning' ? 'border-amber-500/70 bg-amber-950/95 text-amber-100' :
+                                'border-wsa-green/70 bg-wsa-card/95 text-white';
+            const dotClass = type === 'error' ? 'bg-red-400' : type === 'warning' ? 'bg-amber-400' : 'bg-wsa-lime';
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0 ${borderClass}`;
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0 ${dotClass}"></span><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        function updateActionButtonsState() {
+            const hasSong = Boolean(appState.activeSong && appState.activeSong.lyrics && appState.activeSong.lyrics.trim().length > 0);
+            document.getElementById('btn-copy-lyrics').disabled = !hasSong;
+            document.getElementById('btn-clear-lyrics').disabled = !hasSong;
+            document.getElementById('btn-send-menu2').disabled = !hasSong;
+            document.getElementById('btn-local-revise').disabled = !hasSong;
+
+            const hasM2 = appState.menu2.hasValidResult;
+            document.getElementById('btn-copy-m2-audio').disabled = !hasM2;
+            document.getElementById('btn-copy-m2-short').disabled = !hasM2;
+            document.getElementById('btn-copy-m2-video').disabled = !hasM2;
+        }
+
+        function formatDurationLabel(mins, secs) {
+            const m = Math.max(0, parseInt(mins, 10) || 0);
+            const s = Math.max(0, Math.min(59, parseInt(secs, 10) || 0));
+            const mm = String(m).padStart(2, '0');
+            const ss = String(s).padStart(2, '0');
+            if (s === 0) {
+                return `${m} Menit (${mm}:${ss})`;
+            }
+            return `${m} Menit ${s} Detik (${mm}:${ss})`;
+        }
+
+        function updateMetaDisplayFromBrief() {
+            syncBriefFromUI();
+            if (!appState.activeSong) {
+                const durLabel = formatDurationLabel(appState.brief.durationMinutes, appState.brief.durationSeconds);
+                document.getElementById('out-song-meta').textContent = `Bahasa: ${appState.brief.language || '(Belum diisi)'} | Genre: ${appState.brief.genre || '(Belum diisi)'} | Target: ${durLabel}`;
+            }
+        }
+
+        // =========================================================================
+        // 3. BRIEF MUTATION & INVALIDATION (STRICT FULL REGENERATION RULE)
+        // =========================================================================
+        function handleBriefMutation(changedField) {
+            // Abort any in-flight AI generation so stale response never overwrites newer brief
+            if (appState.abortController) {
+                appState.abortController.abort();
+                appState.abortController = null;
+                setMenu1Loading(false);
+            }
+            appState.activeRequestId += 1;
+
+            // Invalidate previous activeSong and Menu 2 derived prompts whenever brief parameters change
+            if (appState.activeSong) {
+                appState.activeSong = null;
+                document.getElementById('out-song-title').textContent = 'Brief Berubah — Perlu Generate Baru';
+                document.getElementById('lyric-output-box').value = '';
+                document.getElementById('lyric-status-indicator').textContent = 'HASIL LAMA DIBATALKAN (BRIEF DIPERBARUI)';
+                document.getElementById('arrangement-plan-text').textContent = 'Parameter brief diubah. Seluruh hasil lama dibatalkan sesuai aturan Full Regeneration. Klik GENERATE LIRIK BARU.';
+            }
+
+            // Invalidate Menu 2 prompt outputs tied to old project
+            invalidateMenu2Outputs();
+            updateMetaDisplayFromBrief();
+            updateActionButtonsState();
+        }
+
+        function invalidateMenu2Outputs() {
+            appState.menu2.hasValidResult = false;
+            document.getElementById('m2-audio-full').value = '';
+            document.getElementById('m2-audio-short').value = '';
+            document.getElementById('m2-video-main').value = '';
+            document.getElementById('m2-video-shots').value = '';
+            document.getElementById('m2-audio-genre-tag').textContent = 'Genre & Style: Menunggu pemrosesan baru';
+            document.getElementById('m2-status-badge').textContent = 'Menunggu Input';
+            updateActionButtonsState();
+        }
+
+        // =========================================================================
+        // 4. NAVIGATION & INPUT HANDLERS
+        // =========================================================================
+        function switchTab(tab) {
+            appState.activeTab = tab;
+            const view1 = document.getElementById('view-menu1');
+            const view2 = document.getElementById('view-menu2');
+            const btn1 = document.getElementById('tab-menu-1');
+            const btn2 = document.getElementById('tab-menu-2');
+
+            if (tab === 'menu1') {
+                view1.classList.remove('hidden');
+                view1.classList.add('grid');
+                view2.classList.add('hidden');
+                view2.classList.remove('grid');
+
+                btn1.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-wsa-green text-black shadow-wsa-btn';
+                btn2.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white';
+            } else {
+                view2.classList.remove('hidden');
+                view2.classList.add('grid');
+                view1.classList.add('hidden');
+                view1.classList.remove('grid');
+
+                btn2.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-wsa-green text-black shadow-wsa-btn';
+                btn1.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white';
+                
+                updateMenu2ProjectSummary();
+            }
+        }
+
+        function setTitleMode(mode) {
+            appState.brief.titleMode = mode;
+            const btnAuto = document.getElementById('btn-title-auto');
+            const btnCustom = document.getElementById('btn-title-custom');
+            const wrap = document.getElementById('custom-title-wrapper');
+
+            if (mode === 'AUTO') {
+                btnAuto.className = 'py-2 px-3 rounded-xl text-xs font-bold border border-wsa-green bg-wsa-green/15 text-wsa-lime transition';
+                btnCustom.className = 'py-2 px-3 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition';
+                wrap.classList.add('hidden');
+            } else {
+                btnCustom.className = 'py-2 px-3 rounded-xl text-xs font-bold border border-wsa-green bg-wsa-green/15 text-wsa-lime transition';
+                btnAuto.className = 'py-2 px-3 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition';
+                wrap.classList.remove('hidden');
+            }
+            handleBriefMutation('titleMode');
+        }
+
+        function handleGenreChange() {
+            const select = document.getElementById('lyric-genre');
+            const customInput = document.getElementById('custom-genre-input');
+            if (select.value === 'CUSTOM') {
+                customInput.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+            }
+            handleBriefMutation('genre');
+        }
+
+        function handleLangChange() {
+            const select = document.getElementById('lyric-lang');
+            const customInput = document.getElementById('custom-lang-input');
+            if (select.value === 'CUSTOM') {
+                customInput.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+            }
+            handleBriefMutation('language');
+        }
+
+        function setDurationMode(mode) {
+            appState.brief.durationMode = mode;
+            const b3 = document.getElementById('btn-dur-3');
+            const b4 = document.getElementById('btn-dur-4');
+            const bC = document.getElementById('btn-dur-custom');
+            const wrap = document.getElementById('custom-duration-wrapper');
+
+            const activeCls = 'py-2 px-1.5 rounded-xl text-xs font-bold border border-wsa-green bg-wsa-green/15 text-wsa-lime transition';
+            const inactiveCls = 'py-2 px-1.5 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition';
+
+            b3.className = mode === '3M' ? activeCls : inactiveCls;
+            b4.className = mode === '4M' ? activeCls : inactiveCls;
+            bC.className = mode === 'CUSTOM' ? activeCls : inactiveCls;
+
+            if (mode === '3M') {
+                wrap.classList.add('hidden');
+                appState.brief.durationMinutes = 3;
+                appState.brief.durationSeconds = 0;
+            } else if (mode === '4M') {
+                wrap.classList.add('hidden');
+                appState.brief.durationMinutes = 4;
+                appState.brief.durationSeconds = 0;
+            } else {
+                wrap.classList.remove('hidden');
+            }
+            handleBriefMutation('duration');
+        }
+
+        function syncBriefFromUI() {
+            const idea = document.getElementById('lyric-idea').value.trim();
+            const customTitle = document.getElementById('custom-title-input').value.trim();
+            
+            const genreSel = document.getElementById('lyric-genre').value;
+            const genre = genreSel === 'CUSTOM' ? document.getElementById('custom-genre-input').value.trim() : genreSel;
+            
+            const langSel = document.getElementById('lyric-lang').value;
+            const language = langSel === 'CUSTOM' ? document.getElementById('custom-lang-input').value.trim() : langSel;
+
+            const styleSel = document.getElementById('lyric-style').value;
+            const customStyleWrap = document.getElementById('custom-style-input');
+            if (styleSel === 'CUSTOM') {
+                customStyleWrap.classList.remove('hidden');
+            } else {
+                customStyleWrap.classList.add('hidden');
+            }
+            const style = styleSel === 'CUSTOM' ? customStyleWrap.value.trim() : styleSel;
+
+            let mins = 4;
+            let secs = 0;
+            if (appState.brief.durationMode === '3M') {
+                mins = 3;
+                secs = 0;
+            } else if (appState.brief.durationMode === '4M') {
+                mins = 4;
+                secs = 0;
+            } else {
+                mins = parseInt(document.getElementById('custom-dur-min').value, 10);
+                secs = parseInt(document.getElementById('custom-dur-sec').value, 10);
+                mins = isNaN(mins) ? 0 : mins;
+                secs = isNaN(secs) ? 0 : secs;
+            }
+
+            appState.brief.idea = idea;
+            appState.brief.customTitle = customTitle;
+            appState.brief.genre = genre;
+            appState.brief.language = language;
+            appState.brief.style = style || 'Singkat & Padat';
+            appState.brief.durationMinutes = mins;
+            appState.brief.durationSeconds = secs;
+        }
+
+        // =========================================================================
+        // 5. REAL GEMINI API ENGINE (NO HARDCODED SONGS OR TEMPLATE FALLBACKS)
+        // =========================================================================
+        function getApiKey() {
+            const manualKey = document.getElementById('session-api-key')?.value.trim();
+            return manualKey || ""; // Empty string triggers automatic Canvas runtime key injection
+        }
+
+        async function callGeminiStructured({ systemPrompt, userPrompt, responseSchema, inlineMedia = null, signal = null }) {
+            const apiKey = getApiKey();
+            const model = 'gemini-3-flash-preview';
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+            const parts = [{ text: userPrompt }];
+            if (inlineMedia && inlineMedia.data && inlineMedia.mimeType) {
+                parts.push({
+                    inlineData: {
+                        mimeType: inlineMedia.mimeType,
+                        data: inlineMedia.data
+                    }
+                });
+            }
+
+            const payload = {
+                contents: [{ role: 'user', parts }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    temperature: 0.9,
+                    responseMimeType: 'application/json',
+                    responseSchema
+                }
+            };
+
+            const maxRetries = 3;
+            let delay = 1000;
+
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                        signal
+                    });
+
+                    if (!response.ok) {
+                        let errMsg = `HTTP ${response.status}`;
+                        try {
+                            const errJson = await response.json();
+                            errMsg = errJson?.error?.message || errMsg;
+                        } catch (_) {}
+
+                        if (response.status === 401 || response.status === 403 || /api key/i.test(errMsg)) {
+                            const authBadge = document.getElementById('ai-auth-badge');
+                            if (authBadge) {
+                                authBadge.textContent = 'Auth Diperlukan';
+                                authBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/40';
+                            }
+                            throw new Error(`Autentikasi API gagal (${errMsg}). Pastikan berjalan di Canvas atau masukkan Gemini API Key sementara pada panel Status Koneksi AI.`);
+                        }
+
+                        if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+                            await new Promise(res => setTimeout(res, delay));
+                            delay *= 2;
+                            continue;
+                        }
+                        throw new Error(`Layanan AI mengembalikan error: ${errMsg}`);
+                    }
+
+                    const result = await response.json();
+                    const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!rawText) {
+                        throw new Error('Respons AI kosong atau terblokir filter keamanan.');
+                    }
+
+                    const authBadge = document.getElementById('ai-auth-badge');
+                    if (authBadge) {
+                        authBadge.textContent = 'Terhubung';
+                        authBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-wsa-green/20 text-wsa-lime border border-wsa-green/40';
+                    }
+
+                    return JSON.parse(rawText);
+                } catch (err) {
+                    if (err.name === 'AbortError') {
+                        throw err;
+                    }
+                    if (attempt === maxRetries) {
+                        throw err;
+                    }
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function setMenu1Loading(isLoading) {
+            const btnGen = document.getElementById('btn-generate-main');
+            const btnRegen = document.getElementById('btn-regenerate-main');
+            const label = document.getElementById('btn-generate-label');
+            btnGen.disabled = isLoading;
+            btnRegen.disabled = isLoading;
+            label.textContent = isLoading ? 'MENULIS LIRIK BARU VIA AI...' : 'GENERATE LIRIK BARU';
+        }
+
+        // =========================================================================
+        // 6. MENU 1: GENERATE LYRICS + STRICT LANGUAGE VERIFICATION & CORRECTION
+        // =========================================================================
+        async function generateLyrics() {
+            syncBriefFromUI();
+
+            // 1. Validate inputs strictly (never fall back to Indonesian or default themes)
+            if (!appState.brief.language) {
+                showToast('Bahasa lirik custom masih kosong. Isi nama bahasa/dialek terlebih dahulu.', 'error');
+                document.getElementById('custom-lang-input').focus();
+                return;
+            }
+            if (!appState.brief.genre) {
+                showToast('Genre custom masih kosong. Isi genre musik terlebih dahulu.', 'error');
+                document.getElementById('custom-genre-input').focus();
+                return;
+            }
+            if (appState.brief.titleMode === 'CUSTOM' && !appState.brief.customTitle) {
+                showToast('Mode Custom Title aktif: isi judul persis keinginan Anda.', 'error');
+                document.getElementById('custom-title-input').focus();
+                return;
+            }
+            if (!appState.brief.idea && !(appState.brief.titleMode === 'CUSTOM' && appState.brief.customTitle)) {
+                showToast('Ide utama/kata kunci masih kosong. Masukkan ide cerita atau tema terlebih dahulu.', 'warning');
+                document.getElementById('lyric-idea').focus();
+                return;
+            }
+
+            // Validate custom duration (positive numeric, supports 5, 6, 8, 10+ minutes)
+            const totalSeconds = (appState.brief.durationMinutes * 60) + appState.brief.durationSeconds;
+            if (appState.brief.durationSeconds < 0 || appState.brief.durationSeconds > 59 || totalSeconds < 30) {
+                showToast('Durasi tidak valid. Gunakan angka positif (minimal 30 detik, detik 0–59).', 'error');
+                return;
+            }
+
+            // Capture snapshot & increment request ID to prevent race conditions
+            if (appState.abortController) {
+                appState.abortController.abort();
+            }
+            appState.abortController = new AbortController();
+            const currentReqId = ++appState.activeRequestId;
+            const briefSnapshot = JSON.parse(JSON.stringify(appState.brief));
+            const durLabel = formatDurationLabel(briefSnapshot.durationMinutes, briefSnapshot.durationSeconds);
+
+            setMenu1Loading(true);
+            document.getElementById('lyric-status-indicator').textContent = `MENGHASILKAN LIRIK DALAM BAHASA: ${briefSnapshot.language.toUpperCase()}...`;
+
+            const lyricSchema = {
+                type: 'OBJECT',
+                properties: {
+                    title: { type: 'STRING', description: 'Final song title. Must be in the requested target output language if AUTO, or exact user title if CUSTOM.' },
+                    lyrics: { type: 'STRING', description: 'Complete singable song lyrics with standard English structural tags like [Intro], [Verse 1], [Pre-Chorus], [Chorus], [Instrumental Interlude], [Verse 2], [Bridge], [Solo], [Outro]. All sung lines MUST be strictly in the requested target output language.' },
+                    detectedOutputLanguage: { type: 'STRING', description: 'The actual language in which the sung lyrics were written.' },
+                    isTargetLanguageMatched: { type: 'BOOLEAN', description: 'True ONLY if every single sung line and auto-title strictly matches the requested target output language.' },
+                    arrangementPlan: { type: 'STRING', description: 'Brief 2-sentence explanation in Indonesian of how the structure fits the target duration as an arrangement design (not a guaranteed recording timestamp).' },
+                    languageCaveat: { type: 'STRING', description: 'Optional brief note in Indonesian if the requested language/dialect is rare and benefits from native speaker review, otherwise empty string.' }
+                },
+                required: ['title', 'lyrics', 'detectedOutputLanguage', 'isTargetLanguageMatched', 'arrangementPlan']
+            };
+
+            const systemPrompt = `You are CREATOR AI PRO, an expert multilingual songwriter and music producer.
+CRITICAL RULES:
+1. TARGET OUTPUT LANGUAGE MANDATE: The user's interface/idea may be written in Indonesian, English, or any other language, but you MUST write the song title (when AUTO-TITLE) and 100% of the sung lyrics STRICTLY in the requested TARGET LANGUAGE (${briefSnapshot.language}).
+   - Example: If target language is "Spanyol" (Spanish), write the auto-title and EVERY sung line in natural, idiomatic Spanish—NEVER in Indonesian or English.
+   - Structural section markers like [Intro], [Verse 1], [Pre-Chorus], [Chorus], [Instrumental Interlude], [Verse 2], [Bridge], [Solo], [Outro] should remain in standard English brackets, and instrumental sections must contain NO spoken/sung filler words like "music plays".
+2. FULL REGENERATION FROM SCRATCH: Write a completely original song tailored to the brief's theme, genre (${briefSnapshot.genre}), and style (${briefSnapshot.style}). Do not use clichés of heartbreak/twilight unless requested.
+3. TITLE RULE:
+   - If Title Mode is CUSTOM: keep "${briefSnapshot.customTitle}" with exact spelling, capitalization, and punctuation.
+   - If Title Mode is AUTO: generate a short, memorable 1–4 word title in ${briefSnapshot.language} that captures the core theme.
+4. DURATION DESIGN (${durLabel} / ${totalSeconds} seconds):
+   - Scale the song structure naturally for ${durLabel}. For longer durations (e.g., 5, 6, 8, 10 minutes), build richer narrative verses (Verse 3 if appropriate), planned instrumental solos/interludes, and dynamic chorus reprises without bloated, repetitive filler lines.
+5. NO WATERMARKS OR METADATA INSIDE LYRICS: Never insert "WSA Studios" or explanations inside the lyrics field.`;
+
+            const userPrompt = `Create a brand-new original song based on this active brief:
+- Core Idea / Theme: "${briefSnapshot.idea}"
+- Target Output Language (MANDATORY FOR ALL SUNG LINES): ${briefSnapshot.language}
+- Title Mode: ${briefSnapshot.titleMode}${briefSnapshot.titleMode === 'CUSTOM' ? ` | Exact Custom Title: "${briefSnapshot.customTitle}"` : ' (Generate a 1–4 word title in ' + briefSnapshot.language + ')'}
+- Genre: ${briefSnapshot.genre}
+- Style / Mood: ${briefSnapshot.style}
+- Target Duration: ${durLabel} (${totalSeconds} seconds)
+- Generation Seed: #${appState.generationCount + 1}-${Date.now()}`;
+
+            try {
+                let aiResult = await callGeminiStructured({
+                    systemPrompt,
+                    userPrompt,
+                    responseSchema: lyricSchema,
+                    signal: appState.abortController.signal
+                });
+
+                // Check if request is still valid
+                if (currentReqId !== appState.activeRequestId) return;
+
+                // Language Verification Gate: Check if target is non-Indonesian yet output leaked Indonesian words or flagged mismatch
+                const needsCorrection = !aiResult.isTargetLanguageMatched || isLanguageMismatchSuspected(aiResult, briefSnapshot);
+
+                if (needsCorrection) {
+                    document.getElementById('lyric-status-indicator').textContent = `MEMPERBAIKI KONSISTENSI BAHASA KE ${briefSnapshot.language.toUpperCase()}...`;
+                    const correctionPrompt = `CORRECTION REQUIRED: The previous draft did not strictly follow the target language "${briefSnapshot.language}".
+Rewrite the entire song from scratch so that:
+1. ${briefSnapshot.titleMode === 'CUSTOM' ? `The title remains strictly "${briefSnapshot.customTitle}"` : `The title is 1–4 words strictly in ${briefSnapshot.language}`}.
+2. EVERY sung line is 100% written in natural, authentic ${briefSnapshot.language} (zero Indonesian or wrong-language lines).
+3. Keep only English bracket tags like [Verse 1], [Chorus], [Bridge], [Outro].
+Original brief idea: "${briefSnapshot.idea}". Genre: ${briefSnapshot.genre}. Duration target: ${durLabel}.`;
+
+                    aiResult = await callGeminiStructured({
+                        systemPrompt,
+                        userPrompt: correctionPrompt,
+                        responseSchema: lyricSchema,
+                        signal: appState.abortController.signal
+                    });
+
+                    if (currentReqId !== appState.activeRequestId) return;
+
+                    if (!aiResult.isTargetLanguageMatched || isLanguageMismatchSuspected(aiResult, briefSnapshot)) {
+                        throw new Error(`AI gagal menghasilkan lirik yang konsisten dalam bahasa "${briefSnapshot.language}" setelah 1 kali koreksi. Silakan periksa nama bahasa atau coba klik Generate lagi.`);
+                    }
+                }
+
+                // Success: Commit to activeSong
+                appState.generationCount += 1;
+                const finalTitle = briefSnapshot.titleMode === 'CUSTOM' ? briefSnapshot.customTitle : aiResult.title.trim();
+                const cleanLyrics = sanitizeLyricOutput(aiResult.lyrics);
+
+                appState.activeSong = {
+                    title: finalTitle,
+                    language: briefSnapshot.language,
+                    genre: briefSnapshot.genre,
+                    duration: durLabel,
+                    durationSeconds: totalSeconds,
+                    style: briefSnapshot.style,
+                    idea: briefSnapshot.idea,
+                    lyrics: cleanLyrics
+                };
+
+                // Update UI
+                document.getElementById('out-song-title').textContent = appState.activeSong.title;
+                document.getElementById('out-song-meta').textContent = `Bahasa: ${appState.activeSong.language} | Genre: ${appState.activeSong.genre} | Target: ${appState.activeSong.duration}`;
+                document.getElementById('lyric-output-box').value = appState.activeSong.lyrics;
+                document.getElementById('gen-counter-badge').textContent = `Generasi #${appState.generationCount}`;
+                document.getElementById('lyric-status-indicator').textContent = `SIAP SALIN (${appState.activeSong.language.toUpperCase()})`;
+
+                let planMsg = aiResult.arrangementPlan;
+                if (aiResult.languageCaveat && aiResult.languageCaveat.trim()) {
+                    planMsg += ` Catatan bahasa: ${aiResult.languageCaveat.trim()}`;
+                }
+                document.getElementById('arrangement-plan-text').textContent = planMsg;
+
+                updateActionButtonsState();
+                showToast(`Lirik baru "${appState.activeSong.title}" (${appState.activeSong.language}) berhasil dibuat!`);
+
+            } catch (err) {
+                if (err.name === 'AbortError') return;
+                // NEVER fall back to Indonesian or dummy template lyrics on error
+                document.getElementById('lyric-status-indicator').textContent = 'GAGAL GENERATE (TIDAK ADA FALLBACK TEMPLATE)';
+                showToast(err.message || 'Gagal menghasilkan lirik via AI.', 'error');
+            } finally {
+                if (currentReqId === appState.activeRequestId) {
+                    setMenu1Loading(false);
+                }
+            }
+        }
+
+        // Heuristic guard to catch when target language is NOT Indonesian (e.g., Spanish) but output leaked Indonesian text
+        function isLanguageMismatchSuspected(aiResult, brief) {
+            const target = brief.language.toLowerCase();
+            if (target.includes('indonesia') || target.includes('melayu')) return false;
+
+            const sungText = (aiResult.lyrics || '').replace(/\[.*?\]/g, ' ').toLowerCase();
+            const titleText = brief.titleMode === 'AUTO' ? (aiResult.title || '').toLowerCase() : '';
+            const combined = `${titleText} ${sungText}`;
+
+            const commonIndonesianMarkers = ['sahabat sejati', 'di dalam', 'yang selalu', 'tak pernah', 'langkah ini', 'bersama kita', 'hati ini', 'selamanya'];
+            let hits = 0;
+            for (const marker of commonIndonesianMarkers) {
+                if (combined.includes(marker)) hits++;
+            }
+            return hits >= 1;
+        }
+
+        // Strip any accidental instrumental filler lines or metadata from lyric box
+        function sanitizeLyricOutput(rawLyrics) {
+            return rawLyrics
+                .split('\n')
+                .filter(line => {
+                    const trimmed = line.trim().toLowerCase();
+                    if (trimmed === '(musik bermain)' || trimmed === 'musik bermain' || trimmed === '(instrumental)') return false;
+                    return true;
+                })
+                .join('\n')
+                .trim();
+        }
+
+        // =========================================================================
+        // 7. MENU 1: AI PARTIAL SECTION REVISION
+        // =========================================================================
+        async function reviseSpecificSection() {
+            if (!appState.activeSong) {
+                showToast('Belum ada lirik aktif untuk direvisi.', 'warning');
+                return;
+            }
+            const targetSection = document.getElementById('edit-section-target').value;
+            const note = document.getElementById('edit-section-note').value.trim();
+            if (!note) {
+                showToast('Masukkan arahan perubahan untuk bagian yang dipilih.', 'warning');
+                return;
+            }
+
+            const btn = document.getElementById('btn-local-revise');
+            btn.disabled = true;
+            btn.textContent = 'Merevisi...';
+
+            const revSchema = {
+                type: 'OBJECT',
+                properties: {
+                    updatedLyrics: { type: 'STRING', description: 'The complete song lyrics where ONLY the requested section was revised and all other sections remain identical.' }
+                },
+                required: ['updatedLyrics']
+            };
+
+            const systemPrompt = `You are a precision lyric editor. Modify ONLY the [${targetSection}] section(s) according to the user's instruction. Keep all other sections word-for-word identical. Maintain the exact song language (${appState.activeSong.language}) and genre (${appState.activeSong.genre}). Do not alter the title.`;
+            const userPrompt = `Song Title: "${appState.activeSong.title}"
+Language: ${appState.activeSong.language}
+Section to revise: [${targetSection}]
+Revision instruction: "${note}"
+
+Current Lyrics:
+${appState.activeSong.lyrics}`;
+
+            try {
+                const res = await callGeminiStructured({
+                    systemPrompt,
+                    userPrompt,
+                    responseSchema: revSchema
+                });
+
+                appState.activeSong.lyrics = sanitizeLyricOutput(res.updatedLyrics);
+                document.getElementById('lyric-output-box').value = appState.activeSong.lyrics;
+                document.getElementById('edit-section-note').value = '';
+                invalidateMenu2Outputs();
+                showToast(`Bagian [${targetSection}] berhasil direvisi; bagian lain tetap dipertahankan.`);
+            } catch (err) {
+                showToast(err.message || 'Gagal merevisi bagian lirik.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Revisi';
+            }
+        }
+
+        // =========================================================================
+        // 8. MENU 1: COPY, CLEAR, RESET & TRANSFER TO MENU 2
+        // =========================================================================
+        function copyActiveLyrics() {
+            if (!appState.activeSong || !appState.activeSong.lyrics) {
+                showToast('Tidak ada lirik aktif yang valid untuk disalin.', 'warning');
+                return;
+            }
+            copyTextById('lyric-output-box', 'Lirik Bersih');
+        }
+
+        function clearActiveLyrics() {
+            if (appState.abortController) {
+                appState.abortController.abort();
+                appState.abortController = null;
+                setMenu1Loading(false);
+            }
+            appState.activeSong = null;
+            document.getElementById('out-song-title').textContent = 'Hasil Dikosongkan';
+            document.getElementById('lyric-output-box').value = '';
+            document.getElementById('lyric-status-indicator').textContent = 'HASIL KOSONG';
+            document.getElementById('arrangement-plan-text').textContent = 'Hasil lirik aktif telah dikosongkan. Pengaturan brief tetap aktif; klik GENERATE LIRIK BARU untuk membuat lagu baru.';
+            invalidateMenu2Outputs();
+            updateActionButtonsState();
+            showToast('Hasil lirik aktif dikosongkan.');
+        }
+
+        function clearIdea() {
+            document.getElementById('lyric-idea').value = '';
+            appState.brief.idea = '';
+            clearActiveLyrics();
+            showToast('Kata kunci/ide dikosongkan. Masukkan ide baru sebelum generate.');
+        }
+
+        function resetProject() {
+            if (appState.abortController) {
+                appState.abortController.abort();
+                appState.abortController = null;
+                setMenu1Loading(false);
+            }
+            appState.activeRequestId += 1;
+            appState.generationCount = 0;
+            appState.activeSong = null;
+            appState.brief = {
+                idea: '',
+                titleMode: 'AUTO',
+                customTitle: '',
+                genre: 'Pop Ballad',
+                language: 'Indonesia',
+                durationMode: '4M',
+                durationMinutes: 4,
+                durationSeconds: 0,
+                style: 'Singkat & Padat (Default)'
+            };
+
+            document.getElementById('lyric-idea').value = '';
+            document.getElementById('custom-title-input').value = '';
+            document.getElementById('lyric-genre').value = 'Pop Ballad';
+            document.getElementById('custom-genre-input').value = '';
+            document.getElementById('custom-genre-input').classList.add('hidden');
+            document.getElementById('lyric-lang').value = 'Indonesia';
+            document.getElementById('custom-lang-input').value = '';
+            document.getElementById('custom-lang-input').classList.add('hidden');
+            document.getElementById('lyric-style').value = 'Singkat & Padat (Default)';
+            document.getElementById('custom-style-input').value = '';
+            document.getElementById('custom-style-input').classList.add('hidden');
+
+            // Reset title & duration buttons without triggering extra mutation toasts
+            document.getElementById('btn-title-auto').className = 'py-2 px-3 rounded-xl text-xs font-bold border border-wsa-green bg-wsa-green/15 text-wsa-lime transition';
+            document.getElementById('btn-title-custom').className = 'py-2 px-3 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition';
+            document.getElementById('custom-title-wrapper').classList.add('hidden');
+
+            document.getElementById('btn-dur-3').className = 'py-2 px-1.5 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition';
+            document.getElementById('btn-dur-4').className = 'py-2 px-1.5 rounded-xl text-xs font-bold border border-wsa-green bg-wsa-green/15 text-wsa-lime transition';
+            document.getElementById('btn-dur-custom').className = 'py-2 px-1.5 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition';
+            document.getElementById('custom-duration-wrapper').classList.add('hidden');
+
+            document.getElementById('out-song-title').textContent = 'Belum Ada Lirik Aktif';
+            document.getElementById('out-song-meta').textContent = 'Bahasa: Indonesia | Genre: Pop Ballad | Target: 4 Menit (04:00)';
+            document.getElementById('lyric-output-box').value = '';
+            document.getElementById('gen-counter-badge').textContent = 'Generasi #0';
+            document.getElementById('lyric-status-indicator').textContent = 'BLOK TEKS LIRIK BERSIH (SIAP SALIN)';
+            document.getElementById('arrangement-plan-text').textContent = 'Proyek telah direset sepenuhnya. Masukkan brief baru untuk memulai.';
+
+            invalidateMenu2Outputs();
+            updateActionButtonsState();
+            showToast('Proyek direset ke kondisi awal.');
+        }
+
+        function sendToMenu2() {
+            if (!appState.activeSong) {
+                showToast('Hasilkan lirik baru terlebih dahulu sebelum mengirim ke Menu 2.', 'warning');
+                return;
+            }
+            switchTab('menu2');
+            setMenu2Source('MENU1');
+            invalidateMenu2Outputs();
+            updateMenu2ProjectSummary();
+            showToast(`Proyek "${appState.activeSong.title}" (${appState.activeSong.language} • ${appState.activeSong.duration}) siap diproses di Menu 2.`);
+        }
+
+        function updateMenu2ProjectSummary() {
+            const summaryEl = document.getElementById('m2-active-project-summary');
+            if (appState.activeSong) {
+                summaryEl.innerHTML = `<span class="text-wsa-lime">"${appState.activeSong.title}"</span> — Bahasa: ${appState.activeSong.language} | Genre: ${appState.activeSong.genre} | Target: ${appState.activeSong.duration}`;
+            } else {
+                summaryEl.textContent = 'Belum ada lirik aktif dari Menu 1. Silakan buat lirik dulu atau gunakan referensi media.';
+            }
+        }
+
+        // =========================================================================
+        // 9. MENU 2: MEDIA UPLOAD & HONEST AI PROMPT GENERATION
+        // =========================================================================
+        function setMenu2Source(src) {
+            appState.menu2.sourceType = src;
+            const btns = {
+                MENU1: document.getElementById('src-btn-menu1'),
+                YOUTUBE: document.getElementById('src-btn-yt'),
+                UPLOAD: document.getElementById('src-btn-file')
+            };
+            const panels = {
+                MENU1: document.getElementById('panel-src-menu1'),
+                YOUTUBE: document.getElementById('panel-src-yt'),
+                UPLOAD: document.getElementById('panel-src-file')
+            };
+
+            Object.keys(btns).forEach(k => {
+                if (k === src) {
+                    btns[k].className = 'py-2 px-2 rounded-xl text-[11px] font-bold border border-wsa-green bg-wsa-green/15 text-wsa-lime transition';
+                    panels[k].classList.remove('hidden');
+                } else {
+                    btns[k].className = 'py-2 px-2 rounded-xl text-[11px] font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition';
+                    panels[k].classList.add('hidden');
+                }
+            });
+            invalidateMenu2Outputs();
+            if (src === 'MENU1') updateMenu2ProjectSummary();
+        }
+
+        function setMenu2Output(outType) {
+            appState.menu2.outputType = outType;
+            const btns = {
+                AUDIO: document.getElementById('out-btn-audio'),
+                VIDEO: document.getElementById('out-btn-video'),
+                BOTH: document.getElementById('out-btn-both')
+            };
+            Object.keys(btns).forEach(k => {
+                btns[k].className = k === outType
+                    ? 'py-2 px-2 rounded-xl text-xs font-bold border border-wsa-green bg-wsa-green/15 text-wsa-lime transition'
+                    : 'py-2 px-2 rounded-xl text-xs font-bold border border-wsa-border bg-wsa-dark text-slate-400 hover:text-white transition';
+            });
+
+            const audioCard = document.getElementById('m2-audio-output-card');
+            const videoCard = document.getElementById('m2-video-output-card');
+
+            if (outType === 'AUDIO') {
+                audioCard.classList.remove('hidden');
+                videoCard.classList.add('hidden');
+            } else if (outType === 'VIDEO') {
+                audioCard.classList.add('hidden');
+                videoCard.classList.remove('hidden');
+            } else {
+                audioCard.classList.remove('hidden');
+                videoCard.classList.remove('hidden');
+            }
+        }
+
+        function handleMediaUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const maxBytes = 18 * 1024 * 1024; // 18 MB safe inline payload limit
+            if (file.size > maxBytes) {
+                showToast('Ukuran file melebihi batas 18 MB untuk analisis inline browser. Unggah cuplikan lebih pendek.', 'error');
+                event.target.value = '';
+                return;
+            }
+
+            const validAudio = ['audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav'];
+            const validVideo = ['video/mp4'];
+            const isAudio = validAudio.includes(file.type) || /\.(mp3|wav)$/i.test(file.name);
+            const isVideo = validVideo.includes(file.type) || /\.mp4$/i.test(file.name);
+
+            if (!isAudio && !isVideo) {
+                showToast('Format file tidak didukung. Gunakan MP3, WAV, atau MP4.', 'error');
+                event.target.value = '';
+                return;
+            }
+
+            appState.menu2.uploadedFile = file;
+            appState.menu2.uploadedMimeType = file.type || (isVideo ? 'video/mp4' : 'audio/mpeg');
+            appState.menu2.uploadedFileType = isVideo ? 'video' : 'audio';
+
+            const label = document.getElementById('m2-file-label');
+            const wrap = document.getElementById('m2-media-player-wrap');
+            const audioEl = document.getElementById('m2-audio-preview');
+            const videoEl = document.getElementById('m2-video-preview');
+
+            const url = URL.createObjectURL(file);
+            wrap.classList.remove('hidden');
+
+            if (isVideo) {
+                videoEl.src = url;
+                videoEl.classList.remove('hidden');
+                audioEl.classList.add('hidden');
+                videoEl.onloadedmetadata = () => {
+                    appState.menu2.uploadedDurationSec = Math.round(videoEl.duration);
+                    label.textContent = `${file.name} (MP4 • ${appState.menu2.uploadedDurationSec}s • ${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
+                };
+            } else {
+                audioEl.src = url;
+                audioEl.classList.remove('hidden');
+                videoEl.classList.add('hidden');
+                audioEl.onloadedmetadata = () => {
+                    appState.menu2.uploadedDurationSec = Math.round(audioEl.duration);
+                    label.textContent = `${file.name} (${file.name.split('.').pop().toUpperCase()} • ${appState.menu2.uploadedDurationSec}s • ${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
+                };
+            }
+
+            // Read file as base64 for actual multimodal Gemini API analysis
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = reader.result;
+                appState.menu2.uploadedBase64 = dataUrl.split(',')[1];
+                invalidateMenu2Outputs();
+                showToast(`File "${file.name}" siap dianalisis oleh AI.`);
+            };
+            reader.onerror = () => {
+                appState.menu2.uploadedBase64 = null;
+                showToast('Gagal membaca file media lokal.', 'error');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setMenu2Loading(isLoading) {
+            const btn = document.getElementById('btn-generate-m2');
+            const lbl = document.getElementById('btn-m2-label');
+            btn.disabled = isLoading;
+            lbl.textContent = isLoading ? 'MEMPROSES ANALISIS & PROMPT AI...' : 'ANALISIS & BUAT PROMPT AI';
+        }
+
+        async function generateMenu2Prompts() {
+            const src = appState.menu2.sourceType;
+            const outType = appState.menu2.outputType;
+            const vocalMode = document.getElementById('m2-vocal-mode').value;
+            const aspect = document.getElementById('m2-aspect-ratio').value;
+            const extra = document.getElementById('m2-extra-style').value.trim();
+
+            let inlineMedia = null;
+            let sourceContextPrompt = '';
+            let sourceStatusLabel = '';
+
+            // 1. Validate source honestly
+            if (src === 'MENU1') {
+                if (!appState.activeSong) {
+                    showToast('Belum ada lirik aktif dari Menu 1. Hasilkan lirik dulu atau unggah media.', 'warning');
+                    return;
+                }
+                sourceStatusLabel = 'Arahan Kreatif Baru dari Proyek Lirik Menu 1';
+                sourceContextPrompt = `SOURCE TYPE: Active Lyrics from Menu 1 (NO external audio/video file provided; treat this strictly as a NEW CREATIVE DIRECTION derived from the lyrics, NOT extracted from a recording).
+Project Title: "${appState.activeSong.title}"
+Target Vocal Language: ${appState.activeSong.language}
+Genre: ${appState.activeSong.genre}
+Target Duration: ${appState.activeSong.duration} (${appState.activeSong.durationSeconds} seconds)
+Style/Mood: ${appState.activeSong.style}
+Core Idea: "${appState.activeSong.idea}"
+Active Lyrics:
+${appState.activeSong.lyrics}`;
+            } else if (src === 'YOUTUBE') {
+                const ytUrl = document.getElementById('m2-yt-url').value.trim();
+                const ytNotes = document.getElementById('m2-yt-notes').value.trim();
+                if (!ytUrl) {
+                    showToast('Masukkan link YouTube terlebih dahulu.', 'warning');
+                    return;
+                }
+                // Honest protocol: Client-side web app cannot stream/download YouTube audio/video directly
+                if (!ytNotes && !appState.activeSong) {
+                    document.getElementById('m2-status-badge').textContent = 'Akses Media YouTube Diblokir Browser';
+                    document.getElementById('m2-analysis-summary').innerHTML = `<p class="text-amber-300"><strong>OBSERVASI SUMBER:</strong> Link YouTube diterima (<code>${ytUrl}</code>), namun aplikasi web ini tidak memiliki akses untuk mengunduh atau memutar stream YouTube secara langsung.</p><p><strong>TINDAKAN DIPERLUKAN:</strong> Unggah potongan file <strong>MP3 / WAV / MP4</strong> melalui tab <em>Upload Media</em> agar AI dapat menganalisis konten audio/visual secara nyata, atau tempel transkrip/deskripsi terverifikasi di kotak catatan.</p>`;
+                    showToast('Stream YouTube tidak dapat diakses langsung oleh browser. Silakan unggah cuplikan MP3/WAV/MP4.', 'warning');
+                    return;
+                }
+                sourceStatusLabel = 'Teks Catatan / Proyek Aktif (Stream YouTube Tidak Diunduh)';
+                sourceContextPrompt = `SOURCE TYPE: User-provided verified notes for YouTube reference (${ytUrl}). IMPORTANT: Do NOT claim to have watched the video or heard the audio stream. State clearly that only the user's text notes were examined.
+Verified Notes: "${ytNotes}"
+${appState.activeSong ? `Active Project Lyrics (${appState.activeSong.language}, ${appState.activeSong.genre}, ${appState.activeSong.duration}):\n${appState.activeSong.lyrics}` : ''}`;
+            } else if (src === 'UPLOAD') {
+                if (!appState.menu2.uploadedFile || !appState.menu2.uploadedBase64) {
+                    showToast('Unggah file MP3, WAV, atau MP4 yang valid terlebih dahulu.', 'warning');
+                    return;
+                }
+                inlineMedia = {
+                    mimeType: appState.menu2.uploadedMimeType,
+                    data: appState.menu2.uploadedBase64
+                };
+                const isVideoFile = appState.menu2.uploadedFileType === 'video';
+                sourceStatusLabel = `Analisis Media Nyata (${appState.menu2.uploadedFile.name})`;
+                sourceContextPrompt = `SOURCE TYPE: Uploaded ${isVideoFile ? 'MP4 Video' : 'Audio'} file ("${appState.menu2.uploadedFile.name}", duration ~${appState.menu2.uploadedDurationSec || 'unknown'}s).
+CRITICAL MEDIA PROTOCOL:
+- Analyze the actual attached media content honestly.
+- ${isVideoFile ? 'This is an MP4 video. Examine both visual elements (framing, lighting, camera movement, palette, subjects) and audio track (if present; if silent, state that there is no audio track).' : 'This is an AUDIO-ONLY file (MP3/WAV). It has NO visual track. If VIDEO output is requested, explicitly label the video prompt as a NEW CREATIVE INTERPRETATION inspired by the audio, never a visual observation.'}
+- Separate OBSERVED FACTS, ESTIMATIONS (such as approximate BPM/key), and NEW CREATIVE DECISIONS.
+${appState.activeSong ? `Active Menu 1 Lyrics available if needed (${appState.activeSong.language}):\n${appState.activeSong.lyrics}` : ''}`;
+            }
+
+            if (appState.menu2.abortController) {
+                appState.menu2.abortController.abort();
+            }
+            appState.menu2.abortController = new AbortController();
+            const currentM2ReqId = ++appState.menu2.activeRequestId;
+
+            setMenu2Loading(true);
+            document.getElementById('m2-status-badge').textContent = 'Menganalisis via AI...';
+
+            const m2Schema = {
+                type: 'OBJECT',
+                properties: {
+                    sourceObservations: { type: 'STRING', description: 'In Indonesian: Strictly what was observed from the actual media or active lyrics.' },
+                    estimationsAndCaveats: { type: 'STRING', description: 'In Indonesian: Estimated tempo/musical traits or limitations (e.g., audio-only file has no visuals).' },
+                    creativeDecisions: { type: 'STRING', description: 'In Indonesian: New production decisions made for the target output.' },
+                    genreStyleSummary: { type: 'STRING', description: 'Concise genre and style summary.' },
+                    fullAudioPromptEnglish: { type: 'STRING', description: 'Complete production-ready English audio style prompt following WSA structure (duration, vocal/instrumental directive, genre/groove, emotion arc, instruments, mix, section progression).' },
+                    shortAudioPromptEnglish: { type: 'STRING', description: 'Compact English audio prompt retaining core genre, groove, instruments, and vocal identity.' },
+                    mainVideoPromptEnglish: { type: 'STRING', description: 'Complete production-ready English video prompt covering purpose, target duration, aspect ratio, subject/action, environment, framing, camera movement, lighting/color, pacing, continuity, and negative constraints. Any visible text or spoken dialogue must stay in the user target language.' },
+                    videoShotPlanEnglish: { type: 'STRING', description: 'Coherent shot-by-shot / segment timeline plan in English matching the target duration.' }
+                },
+                required: ['sourceObservations', 'estimationsAndCaveats', 'creativeDecisions', 'genreStyleSummary', 'fullAudioPromptEnglish', 'shortAudioPromptEnglish', 'mainVideoPromptEnglish', 'videoShotPlanEnglish']
+            };
+
+            const targetLang = appState.activeSong ? appState.activeSong.language : appState.brief.language;
+            const targetDur = appState.activeSong ? appState.activeSong.duration : formatDurationLabel(appState.brief.durationMinutes, appState.brief.durationSeconds);
+
+            let vocalInstructionRule = '';
+            if (vocalMode === 'INSTRUMENTAL') {
+                vocalInstructionRule = 'Instrumental only, no vocals.';
+            } else if (appState.activeSong && vocalMode === 'VOCAL_LYRICS') {
+                vocalInstructionRule = `Vocals in ${targetLang}. Include exact instruction: "Use the supplied ${targetLang} lyrics; do not sing the section labels or add unrelated words." Never include "no vocals".`;
+            } else {
+                vocalInstructionRule = `Vocal preference: ${vocalMode} singing in ${targetLang}.`;
+            }
+
+            const systemPrompt = `You are CREATOR AI PRO — Music Producer & Visual Director.
+RULES:
+1. All Audio and Video prompts MUST be written in professional production English, except any quoted lyrics, song titles, or visible text/dialogue which MUST remain in the project's chosen language (${targetLang}).
+2. Never insert "WSA Studios" into lyrics, dialogue, or video text overlays unless explicitly requested.
+3. Be 100% honest about source inspection: separate OBSERVATIONS, ESTIMATIONS, and CREATIVE DECISIONS.
+4. For audio prompts: follow the 9-part sequence (Target duration & vocal preference -> Genre/subgenre & groove -> Emotion & energy arc -> Lead instruments, bass, drums, layers -> Harmony/key if known -> Timbre, reverb, stereo space, mix -> Song structure progression -> Vocal language directive -> Specific exclusions).
+5. For video prompts: tailor cinematography, lighting, setting, and shot-by-shot pacing specifically to the actual lyrics/media mood and ${aspect} aspect ratio over target ${targetDur}. Do not use generic static templates.`;
+
+            const userPrompt = `${sourceContextPrompt}
+
+USER CONFIGURATION:
+- Requested Output Mode: ${outType}
+- Vocal / Instrumental Setting: ${vocalInstructionRule}
+- Target Duration: ${targetDur}
+- Video Aspect Ratio: ${aspect}
+- Additional Creative Direction: "${extra || 'None'}"`;
+
+            try {
+                const res = await callGeminiStructured({
+                    systemPrompt,
+                    userPrompt,
+                    responseSchema: m2Schema,
+                    inlineMedia,
+                    signal: appState.menu2.abortController.signal
+                });
+
+                if (currentM2ReqId !== appState.menu2.activeRequestId) return;
+
+                document.getElementById('m2-status-badge').textContent = sourceStatusLabel;
+                document.getElementById('m2-analysis-summary').innerHTML = `
+                    <p><strong class="text-wsa-lime">OBSERVASI SUMBER:</strong> ${res.sourceObservations}</p>
+                    <p><strong class="text-amber-300">ESTIMASI & BATASAN:</strong> ${res.estimationsAndCaveats}</p>
+                    <p><strong class="text-white">KEPUTUSAN KREATIF:</strong> ${res.creativeDecisions}</p>
+                `;
+
+                document.getElementById('m2-audio-genre-tag').textContent = `Genre & Style: ${res.genreStyleSummary}`;
+                document.getElementById('m2-audio-full').value = res.fullAudioPromptEnglish.trim();
+                document.getElementById('m2-audio-short').value = res.shortAudioPromptEnglish.trim();
+
+                document.getElementById('m2-video-concept-tag').textContent = `Konsep Visual (${aspect} • Target ${targetDur})`;
+                document.getElementById('m2-video-main').value = res.mainVideoPromptEnglish.trim();
+                document.getElementById('m2-video-shots').value = res.videoShotPlanEnglish.trim();
+
+                appState.menu2.hasValidResult = true;
+                updateActionButtonsState();
+                showToast('Analisis & prompt produksi AI berhasil dibuat!');
+
+            } catch (err) {
+                if (err.name === 'AbortError') return;
+                document.getElementById('m2-status-badge').textContent = 'Gagal Memproses';
+                document.getElementById('m2-analysis-summary').innerHTML = `<p class="text-red-300"><strong>ERROR:</strong> ${err.message}</p>`;
+                invalidateMenu2Outputs();
+                showToast(err.message || 'Gagal membuat prompt produksi.', 'error');
+            } finally {
+                if (currentM2ReqId === appState.menu2.activeRequestId) {
+                    setMenu2Loading(false);
+                }
+            }
+        }
+
+        // =========================================================================
+        // 10. CLIPBOARD HELPER (Iframe-safe document.execCommand('copy'))
+        // =========================================================================
+        function copyTextById(elementId, label) {
+            const el = document.getElementById(elementId);
+            if (!el || !el.value.trim()) {
+                showToast(`Tidak ada teks valid pada ${label} untuk disalin.`, 'warning');
+                return;
+            }
+            el.select();
+            el.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(`${label} berhasil disalin ke clipboard!`);
+            } catch (err) {
+                showToast('Gagal menyalin otomatis. Silakan salin manual dari kotak teks.', 'error');
+            }
+            window.getSelection().removeAllRanges();
+        }
+    </script>
+</body>
+</html>
+<script>
+/* CREATOR AI PRO: targeted hardening, no default lyrics */
+(()=>{"use strict";const stableFetch=window.fetch;const e=appState,t={brief:window.handleBriefMutation,reset:window.resetProject,clear:window.clearActiveLyrics,idea:window.clearIdea,source:window.setMenu2Source,output:window.setMenu2Output,upload:window.handleMediaUpload,gen2:window.generateMenu2Prompts,revise:window.reviseSpecificSection,toast:window.showToast,summary:window.updateMenu2ProjectSummary,call:window.callGeminiStructured,gen1:window.generateLyrics},a=e=>document.getElementById(e),n=()=>{const e=Error("Permintaan usang dibatalkan.");return e.name="StaleRequestError",e},i=e=>e&&("AbortError"===e.name||"StaleRequestError"===e.name),o=e=>null==e?"":e+"";function r(e,t){const n=a("ai-auth-badge");n&&(n.textContent=e,t&&(n.className=t))}function s(e,t="success"){const n=a("toast-container");if(!n)return;const i=document.createElement("div"),r="error"===t?"border-red-500/70 bg-red-950/95 text-red-100":"warning"===t?"border-amber-500/70 bg-amber-950/95 text-amber-100":"border-wsa-green/70 bg-wsa-card/95 text-white",s="error"===t?"bg-red-400":"warning"===t?"bg-amber-400":"bg-wsa-lime";i.className="pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0 "+r;const u=document.createElement("span");u.className="w-2 h-2 rounded-full shrink-0 "+s;const l=document.createElement("span");l.textContent=o(e),i.append(u,l),n.appendChild(i),requestAnimationFrame(()=>i.classList.remove("translate-y-2","opacity-0")),setTimeout(()=>{i.classList.add("opacity-0","translate-y-2"),setTimeout(()=>i.remove(),300)},4e3)}function u(){const t=e.menu2;if(t.abortController)try{t.abortController.abort()}catch(e){}t.abortController=null,t.activeRequestId=(t.activeRequestId||0)+1,t.hasValidResult=!1,function(){["m2-audio-full","m2-audio-short","m2-video-main","m2-video-shots"].forEach(e=>{const t=a(e);t&&(t.value="")});const e=a("m2-audio-genre-tag");e&&(e.textContent="Genre & Style: Menunggu pemrosesan baru");const t=a("m2-status-badge");t&&(t.textContent="Menunggu Input");const n=a("m2-analysis-summary");if(n){n.replaceChildren();const e=document.createElement("p");e.textContent="Pilih sumber referensi lalu klik ANALISIS & BUAT PROMPT AI. Tidak ada hasil lama yang dipertahankan.",n.appendChild(e)}}(),["btn-copy-m2-audio","btn-copy-m2-short","btn-copy-m2-video"].forEach(e=>{const t=a(e);t&&(t.disabled=!0)});if(typeof window.setMenu2Loading==="function")window.setMenu2Loading(false);if(typeof window.updateActionButtonsState==="function")window.updateActionButtonsState();}function l(){if(e._hardRevisionController)try{e._hardRevisionController.abort()}catch(e){}e._hardRevisionController=null,e._hardRevisionId=(e._hardRevisionId||0)+1}function d(){if(e.abortController)try{e.abortController.abort()}catch(e){}e.abortController=null,e.activeRequestId=(e.activeRequestId||0)+1,"function"==typeof window.setMenu1Loading&&window.setMenu1Loading(!1)}function c(t=!0){const n=e.menu2;if(n._uploadToken=(n._uploadToken||0)+1,n._reader)try{n._reader.abort()}catch(e){}if(n._objectUrl)try{URL.revokeObjectURL(n._objectUrl)}catch(e){}n._reader=null,n._objectUrl=null,n.uploadedFile=null,n.uploadedFileType=null,n.uploadedBase64=null,n.uploadedMimeType=null,n.uploadedDurationSec=null,n._inlineDataIdentity=null,t&&a("m2-file-input")&&(a("m2-file-input").value="");const i=a("m2-file-label");i&&(i.textContent="Belum ada file dipilih");const o=a("m2-media-player-wrap");o&&o.classList.add("hidden"),["m2-audio-preview","m2-video-preview"].forEach(e=>{const t=a(e);t&&(t.removeAttribute("src"),t.classList.add("hidden"))})}function m(){const t=a("m2-active-project-summary");if(!t)return;if(t.replaceChildren(),!e.activeSong)return void(t.textContent="Belum ada lirik aktif dari Menu 1. Silakan buat lirik dulu atau gunakan referensi media.");const n=document.createElement("span");n.className="text-wsa-lime",n.textContent=`"${o(e.activeSong.title)}"`,t.append(n,document.createTextNode(` — Bahasa: ${o(e.activeSong.language)} | Genre: ${o(e.activeSong.genre)} | Target: ${o(e.activeSong.duration)}`))}function p(e,t,a){const n=a?a.start:e.length,i=e.slice(t.contentStart,n),o=(i.match(/(?:\r\n|\n|\r)+$/)||[""])[0];return{end:n,body:o?i.slice(0,-o.length):i,tail:o}}function g(e,t){const a=o(e&&e.sectionText);return!(a.trim()&&!/(^|\r?\n)\s*\[[^\]\r\n]+\]/.test(a)&&!0===e.isTargetLanguageMatched)||"function"==typeof window.isLanguageMismatchSuspected&&window.isLanguageMismatchSuspected({title:"",lyrics:a},{language:t,titleMode:"CUSTOM"})}function h(){["lyric-idea","custom-title-input","lyric-genre","custom-genre-input","lyric-lang","custom-lang-input","lyric-style","custom-style-input","custom-dur-min","custom-dur-sec"].forEach(e=>{const t=a(e);t&&!t.dataset.hardeningM1&&(t.dataset.hardeningM1="1",t.addEventListener("SELECT"===t.tagName?"change":"input",()=>{"m2-file-input"!==e&&window.handleBriefMutation("hardening:"+e)}))}),["m2-yt-url","m2-yt-notes","m2-vocal-mode","m2-aspect-ratio","m2-extra-style","m2-file-input"].forEach(e=>{const t=a(e);t&&!t.dataset.hardeningM2&&(t.dataset.hardeningM2="1",t.addEventListener("SELECT"===t.tagName||"m2-file-input"===e?"change":"input",()=>{"m2-file-input"!==e&&u()}))}),function(){r("Koneksi belum diuji","text-[10px] px-2 py-0.5 rounded-full bg-slate-500/20 text-slate-300 border border-slate-500/40");const e=a("ai-auth-badge")&&a("ai-auth-badge").closest("details"),t=e&&e.querySelector("p");t&&(t.textContent="Kredensial Canvas mungkin tersedia saat runtime, tetapi koneksi belum diuji. Jika autentikasi gagal, gunakan kunci API sesi hanya untuk tab ini; keberhasilan tidak dijamin di luar Canvas.")}(),"function"==typeof window.updateActionButtonsState&&window.updateActionButtonsState()}window.showToast=s,window.updateMenu2ProjectSummary=m,window.callGeminiStructured=async function(options){
+ let interceptor=null;
+ if(options.youtubeFileUri){
+  interceptor=async function(url,init){
+   const target=typeof Request!=="undefined"&&url instanceof Request?url.url:String(url);
+   if(/^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/[^/]+:generateContent(?:\?|$)/.test(target)&&init&&init.signal===options.signal&&typeof init.body==="string"){
+    const body=JSON.parse(init.body);
+    if(!body.contents||!Array.isArray(body.contents[0]?.parts))throw Error("Format permintaan YouTube tidak valid.");
+    body.contents[0].parts.push({fileData:{fileUri:options.youtubeFileUri}});
+    init={...init,body:JSON.stringify(body)};
+   }
+   return stableFetch(url,init);
+  };
+  window.fetch=interceptor;
+ }
+ try{
+  const value=await t.call(options);
+  if(options.signal?.aborted)throw n();
+  r("Terhubung","text-[10px] px-2 py-0.5 rounded-full bg-wsa-green/20 text-wsa-lime border border-wsa-green/40");
+  return value;
+ }catch(error){
+  if(!i(error))r("Koneksi gagal","text-[10px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/40");
+  throw error;
+ }finally{
+  if(interceptor&&window.fetch===interceptor)window.fetch=stableFetch;
+ }
+},window.invalidateMenu2Outputs=function(){u()},window.handleBriefMutation=function(e){return l(),d(),u(),t.brief&&t.brief(e)},window.generateLyrics=async function(){return l(),t.gen1&&t.gen1.apply(this,arguments)},window.clearActiveLyrics=function(){l(),d(),u();const n=t.clear&&t.clear.apply(this,arguments);return e.activeSong=null,a("lyric-output-box")&&(a("lyric-output-box").value=""),"function"==typeof window.updateActionButtonsState&&window.updateActionButtonsState(),n},window.clearIdea=function(){l(),d(),u();const e=t.idea&&t.idea.apply(this,arguments);return u(),e},window.resetProject=function(){l(),d(),u(),c();const n=t.reset&&t.reset.apply(this,arguments);return u(),c(),a("m2-yt-url")&&(a("m2-yt-url").value=""),a("m2-yt-notes")&&(a("m2-yt-notes").value=""),e.menu2.sourceType="MENU1",e.menu2.outputType="AUDIO",a("m2-active-project-summary")&&m(),"function"==typeof window.updateActionButtonsState&&window.updateActionButtonsState(),n},window.setMenu2Source=function(e){return u(),t.source&&t.source(e)},window.setMenu2Output=function(e){return u(),t.output&&t.output(e)},window.handleMediaUpload=function(t){const n=e.menu2,i=t&&t.target&&t.target.files&&t.target.files[0];if(u(),c(!1),!i)return;if(i.size>18874368)return t.target&&(t.target.value=""),void s("Ukuran file melebihi batas 18 MB untuk analisis inline browser.","error");const r=function(e){const t=(e.name.match(/\.([^.]+)$/)||[,""])[1].toLowerCase(),a=o(e.type).toLowerCase(),n="audio/mpeg"===a||"audio/mp3"===a?"mp3":"audio/wav"===a||"audio/x-wav"===a||"audio/wave"===a?"wav":"video/mp4"===a?"mp4":"",i=/^(mp3|wav|mp4)$/.test(t)?t:"";if(n&&i&&n!==i)return null;const r=n||i;return r?{format:r,mime:"mp4"===r?"video/mp4":"wav"===r?"audio/wav":"audio/mpeg",kind:"mp4"===r?"video":"audio"}:null}(i);if(!r)return t.target&&(t.target.value=""),void s("Format file tidak didukung. Gunakan MP3, WAV, atau MP4 dengan MIME yang sesuai.","error");const l=(n._uploadToken||0)+1;n._uploadToken=l,n.uploadedFile=i,n.uploadedFileType=r.kind,n.uploadedMimeType=r.mime,n.uploadedBase64=null,n._inlineDataIdentity=null;const d=a("m2-file-label"),m=a("m2-media-player-wrap"),p=a("m2-audio-preview"),g=a("m2-video-preview"),h=URL.createObjectURL(i);n._objectUrl=h,m&&m.classList.remove("hidden");const w="video"===r.kind?g:p,y="video"===r.kind?p:g;w&&(w.src=h,w.classList.remove("hidden"),w.onloadedmetadata=()=>{n._uploadToken===l&&n.uploadedFile===i&&(n.uploadedDurationSec=Math.round(w.duration||0),d&&(d.textContent=`${i.name} (${r.format.toUpperCase()} • ${n.uploadedDurationSec}s • ${(i.size/1048576).toFixed(1)} MB)`))}),y&&(y.removeAttribute("src"),y.classList.add("hidden"));const v=new FileReader;n._reader=v,v.onload=()=>{if(n._uploadToken!==l||n.uploadedFile!==i||v.result!=v.result)return;const e=o(v.result),t=e.indexOf(",");t<0||(n.uploadedBase64=e.slice(t+1),n._inlineDataIdentity={file:i,data:n.uploadedBase64,mime:r.mime},s(`File "${i.name}" siap dianalisis oleh AI.`))},v.onerror=()=>{n._uploadToken===l&&n.uploadedFile===i&&(n.uploadedBase64=null,n._inlineDataIdentity=null,s("Gagal membaca file media lokal.","error"))},v.readAsDataURL(i)},window.generateMenu2Prompts=async function(){const t=e.menu2,r=t.sourceType,l=t.outputType,d=a("m2-vocal-mode")?.value||"VOCAL_LYRICS",c=a("m2-aspect-ratio")?.value||"16:9",m=a("m2-extra-style")?.value.trim()||"",p="MENU1"===r&&e.activeSong?JSON.parse(JSON.stringify(e.activeSong)):null,g=JSON.parse(JSON.stringify(e.brief));let h="",w="",y=null,q=null,v=p?p.language:g.language,f=p?p.duration:formatDurationLabel(g.durationMinutes,g.durationSeconds);if("MENU1"===r){if(!p)return u(),void s("Belum ada lirik aktif dari Menu 1. Hasilkan lirik dulu atau unggah media.","warning");w="Arahan Kreatif Baru dari Proyek Lirik Menu 1",h=`SOURCE TYPE: Active Lyrics from Menu 1. Treat this strictly as a NEW CREATIVE DIRECTION, NOT extracted from a recording.\nProject Title: "${p.title}"\nTarget Vocal Language: ${p.language}\nGenre: ${p.genre}\nTarget Duration: ${p.duration} (${p.durationSeconds} seconds)\nStyle/Mood: ${p.style}\nCore Idea: "${p.idea}"\nActive Lyrics:\n${p.lyrics}`}else if("YOUTUBE"===r){const e=a("m2-yt-url")?.value.trim()||"",t=a("m2-yt-notes")?.value.trim()||"";if(!e)return u(),void s("Masukkan link YouTube terlebih dahulu.","warning");try{const n=new URL(e);if(!/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(n.hostname))throw Error();q=n.href}catch(_){return u(),void s("Masukkan URL YouTube publik yang valid atau unggah MP3/WAV/MP4.","warning")}w="Analisis Referensi YouTube via fileData (observasi provider)",h=`SOURCE TYPE: Public YouTube URL attached through Gemini fileData (${q}). Report only observations actually returned by the provider; separate estimates and creative decisions.${t?`\nUSER CREATIVE NOTES (not observations): "${t}"`:""}`}else{const e=t._inlineDataIdentity;if(!e||e.file!==t.uploadedFile||!t.uploadedBase64||e.data!==t.uploadedBase64)return u(),void s("Unggah file MP3, WAV, atau MP4 yang valid dan tunggu hingga siap dianalisis.","warning");y={mimeType:e.mime,data:e.data},w=`Analisis Media Nyata (${t.uploadedFile.name})`;const a="video"===t.uploadedFileType;h=`SOURCE TYPE: Uploaded ${a?"MP4 Video":"Audio"} file. Analyze the attached media honestly. ${a?"Examine visual and audio elements.":"This is AUDIO-ONLY with no visual track; any VIDEO output must be labeled a NEW CREATIVE INTERPRETATION inspired by the audio, never a visual observation."}`}const b=function(){u();const t=++e.menu2.activeRequestId;return e.menu2.abortController=new AbortController,{id:t,signal:e.menu2.abortController.signal}}(),S=b.id,T=b.signal;"function"==typeof window.setMenu2Loading&&window.setMenu2Loading(!0),a("m2-status-badge")&&(a("m2-status-badge").textContent="Menganalisis via AI...");const k={type:"OBJECT",properties:{sourceObservations:{type:"STRING"},estimationsAndCaveats:{type:"STRING"},creativeDecisions:{type:"STRING"},genreStyleSummary:{type:"STRING"},fullAudioPromptEnglish:{type:"STRING"},shortAudioPromptEnglish:{type:"STRING"},mainVideoPromptEnglish:{type:"STRING"},videoShotPlanEnglish:{type:"STRING"}},required:["sourceObservations","estimationsAndCaveats","creativeDecisions","genreStyleSummary","fullAudioPromptEnglish","shortAudioPromptEnglish","mainVideoPromptEnglish","videoShotPlanEnglish"]},C=`You are CREATOR AI PRO — Music Producer & Visual Director. Write all audio/video prompts in professional production English. Separate observations, estimations, and creative decisions. Be honest about source inspection. Target language: ${v}; target duration: ${f}; aspect ratio: ${c}.`,E=`${h}\n\nUSER CONFIGURATION:\n- Requested Output Mode: ${l}\n- Vocal / Instrumental Setting: ${"INSTRUMENTAL"===d?"Instrumental only, no vocals.":p&&"VOCAL_LYRICS"===d?`Vocals in ${v}. Use the supplied ${v} lyrics; do not sing section labels or add unrelated words.`:`Vocal preference: ${d} singing in ${v}.`}\n- Target Duration: ${f}\n- Video Aspect Ratio: ${c}\n- Additional Creative Direction: "${m||"None"}"`;try{const i=await async function(t,a,i){const o=await window.callGeminiStructured({...t,signal:i});if(a!==e.menu2.activeRequestId||i.aborted)throw n();return o}({systemPrompt:C,userPrompt:E,responseSchema:k,inlineMedia:y,youtubeFileUri:q},S,T);if(S!==t.activeRequestId)throw n();a("m2-status-badge")&&(a("m2-status-badge").textContent=w),function(e){const t=a("m2-analysis-summary");t&&(t.replaceChildren(),[["OBSERVASI SUMBER:","text-wsa-lime",e.sourceObservations],["ESTIMASI & BATASAN:","text-amber-300",e.estimationsAndCaveats],["KEPUTUSAN KREATIF:","text-white",e.creativeDecisions]].forEach(([e,a,n])=>{const i=document.createElement("p"),r=document.createElement("strong");r.className=a,r.textContent=e+" ",i.append(r,document.createTextNode(o(n))),t.appendChild(i)}))}(i),a("m2-audio-genre-tag").textContent="Genre & Style: "+o(i.genreStyleSummary),a("m2-audio-full").value=o(i.fullAudioPromptEnglish).trim(),a("m2-audio-short").value=o(i.shortAudioPromptEnglish).trim(),a("m2-video-concept-tag").textContent=`Konsep Visual (${c} • Target ${f})`,a("m2-video-main").value=o(i.mainVideoPromptEnglish).trim(),a("m2-video-shots").value=o(i.videoShotPlanEnglish).trim(),t.hasValidResult=!0,window.updateActionButtonsState(),s("Analisis & prompt produksi AI berhasil dibuat!")}catch(e){if(i(e)||S!==t.activeRequestId)return;a("m2-status-badge")&&(a("m2-status-badge").textContent="Gagal Memproses");const n=a("m2-analysis-summary");if(n){n.replaceChildren();const t=document.createElement("p");t.className="text-red-300",t.textContent="ERROR: "+o(e.message),n.appendChild(t)}t.hasValidResult=!1,window.updateActionButtonsState(),s((e.message||"Gagal membuat prompt produksi.")+(q?" Jika YouTube gagal diakses, unggah MP3/WAV/MP4.":""),"error")}finally{S===t.activeRequestId&&(t.abortController=null,"function"==typeof window.setMenu2Loading&&window.setMenu2Loading(!1))}},window.reviseSpecificSection=async function(){const t=e.activeSong,r=a("edit-section-target")?.value||"",d=a("edit-section-note")?.value.trim()||"";if(!t)return void s("Belum ada lirik aktif untuk direvisi.","warning");if(!d)return void s("Masukkan arahan perubahan untuk bagian yang dipilih.","warning");l();const c=e._hardRevisionId,m=new AbortController;e._hardRevisionController=m;const h=JSON.parse(JSON.stringify(t)),w=function(e){const t=/^\[([^\]\r\n]+)\][^\S\r\n]*(?:\r\n|\n|\r|$)/gm,a=[];let n;for(;n=t.exec(e);)a.push({label:n[1].trim(),start:n.index,contentStart:t.lastIndex});return a}(h.lyrics),y=w.map((e,t)=>({x:e,i:t})).filter(e=>e.x.label.toLowerCase()===r.toLowerCase());if(!y.length)return void s(`Bagian [${r}] tidak ditemukan.`,"warning");const v=a("btn-local-revise");v&&(v.disabled=!0,v.textContent="Merevisi...");const f={type:"OBJECT",properties:{sectionText:{type:"STRING",description:"Only the revised sung text for this section, without any bracket labels."},isTargetLanguageMatched:{type:"BOOLEAN"}},required:["sectionText","isTargetLanguageMatched"]},b=[];try{for(const a of y){if(c!==e._hardRevisionId||m.signal.aborted||e.activeSong!==t||e.activeSong.lyrics!==h.lyrics)throw n();const i=p(h.lyrics,a.x,w[a.i+1]),s=`Song Title: "${h.title}"\nLanguage: ${h.language}\nGenre: ${h.genre}\nSection to revise: [${r}]\nRevision instruction: "${d}"\nCurrent section text (no label):\n${i.body}`,u=`You are a precision lyric editor. Return ONLY JSON sectionText for [${r}], with no bracket labels or metadata. Modify only this section, keep the exact language ${h.language}, and preserve singable meaning. isTargetLanguageMatched is true only when every sung line is in that language.`;let l=await window.callGeminiStructured({systemPrompt:u,userPrompt:s,responseSchema:f,signal:m.signal});if(c!==e._hardRevisionId)throw n();if(g(l,h.language)&&(l=await window.callGeminiStructured({systemPrompt:u,userPrompt:s+`\nCORRECTION: Previous section was invalid. Return one non-empty ${h.language} sectionText only, without any [tags], plus isTargetLanguageMatched=true.`,responseSchema:f,signal:m.signal})),g(l,h.language))throw Error(`AI mengembalikan bagian [${r}] kosong, bertag tambahan, atau tidak cocok dengan bahasa ${h.language}.`);b.push({start:a.x.contentStart,end:i.end,text:o(l.sectionText)+i.tail})}if(c!==e._hardRevisionId||e.activeSong!==t||e.activeSong.lyrics!==h.lyrics)throw n();let i=h.lyrics;b.sort((e,t)=>t.start-e.start).forEach(e=>{i=i.slice(0,e.start)+e.text+i.slice(e.end)}),t.lyrics=i,a("lyric-output-box").value=i,a("lyric-status-indicator").textContent=y.length>1?`SIAP SALIN — SEMUA ${y.length} KEMUNCULAN [${r.toUpperCase()}] TELAH DIREVISI`:`SIAP SALIN (${t.language.toUpperCase()})`,a("edit-section-note").value="",u(),window.updateActionButtonsState(),s(y.length>1?`Semua ${y.length} kemunculan [${r}] berhasil direvisi; bagian lain tetap dipertahankan.`:`Bagian [${r}] berhasil direvisi; bagian lain tetap dipertahankan.`)}catch(e){i(e)||s(e.message||"Gagal merevisi bagian lirik.","error")}finally{c===e._hardRevisionId&&(e._hardRevisionController=null,v&&(v.disabled=!1,v.textContent="Revisi"))}},"loading"===document.readyState?document.addEventListener("DOMContentLoaded",h,{once:!0}):h()})();
+</script>
